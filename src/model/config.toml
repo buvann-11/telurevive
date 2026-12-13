@@ -1,0 +1,20 @@
+# First check: can the model learn 100 pairs by heart? If not, the code has a bug.
+seed = 42
+
+[data]
+pairs = "pairs.jsonl"   # made by src/synth/make_pairs.py, see src/README.md
+n_pairs = 100
+max_len = 120           # characters; longer lines are skipped
+
+[model]
+d_model = 128
+n_heads = 4
+n_layers = 2            # encoder layers = decoder layers
+d_ff = 512
+dropout = 0.0           # off, because here we want it to learn by heart
+
+[train]
+steps = 600
+batch_size = 25
+lr = 0.001
+log_every = 50

@@ -1,6 +1,7 @@
 # Model code (early pieces)
 
-Plain Python, no installs. Only the tests need pytest. Run from the repo folder.
+Run from the repo folder. `model` needs MLX (`pip install mlx`) and the tests need pytest. Everything
+else is plain Python.
 
 ## bpe: Telugu tokenizer
 A model reads numbers, not letters. The tokenizer cuts text into pieces and gives each piece a number.
@@ -46,8 +47,21 @@ fixed 20 of 158 words and wrongly changed 10 (dictionary + next word). Only 34 o
 spellings appear anywhere in the training text, so a word list alone cannot do much better.
 It fixed none of the 14 words in the small Gemini test.
 
+## model: small transformer
+Reads text without the old letters and writes it out again with them. The attention, masks and
+encoder/decoder layers are written in `model.py`; only the basic layers come from MLX. It works one
+character at a time for now; the tokenizer above is not connected yet.
+
+    python3 src/synth/make_pairs.py --out src/model/pairs.jsonl --modernise 1.0 data/corpus_clean/brahmottara.txt
+    python3 src/model/train.py
+
+Settings are in `config.toml`. The first check is learning 100 training pairs by heart: it got all
+100 exactly right (`overfit_result.json`, 9 seconds on the M4). This only shows that the code works.
+It says nothing yet about new text.
+
 ## Tests
 
     python3 -m pytest -q src/bpe
     python3 -m pytest -q src/synth
     python3 -m pytest -q src/restore
+    python3 -m pytest -q src/model

@@ -188,3 +188,20 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Check the first words on the check sheet against the scans.
+
+### Added later on 2026-12-13: transformer code and release drafts
+
+**Did:**
+- Added `src/model`, a small transformer in MLX. Its 7 checks pass on the Mac (run with the same stand-in for pytest).
+- Added drafts of the dataset card and datasheet in `release/`.
+
+**Result:**
+- The model learned 100 training pairs by heart: 100 of 100 exactly right, in 9 seconds on the M4. The loss went from 4.14 to 0.0005.
+
+**Problems / risks:**
+- This only shows the code works. It has not been tried on new text.
+- The release drafts describe a finished benchmark, but no word has been checked against the scans yet. The drafts say so.
+- The repo has no licence file yet.
+
+**Next:**
+- Train on the 6 clean books and score on the validation pages. The number to beat on the test pages is the simple method's 20 of 158.
