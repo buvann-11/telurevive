@@ -41,3 +41,39 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Check more pages to see if ఱ and ఁ are always lost.
+
+## 2026-12-13 (Day 2)
+
+**Did:**
+- Made `score.py`, the first scoring script. It uses no libraries. Claude wrote the code; Buvan still has to explain and change it.
+- Checked the edit-distance function on 4 small words with known answers.
+
+**Result (page 43, raw Tesseract output):**
+
+| Measure | Value |
+|---|---|
+| Gold length | 1198 characters |
+| OCR length | 1411 characters |
+| Edits | 606 |
+| CER | 50.6% |
+| Words with ఱ kept | 0/4 |
+| Words with ఁ kept | 0/10 |
+
+**Example errors (gold → OCR):**
+- రెండవప్రకరణము → "రెండన(ప్రకరణము, (extra punctuation and a wrong letter)
+
+**Problems / risks:**
+- Day 1 says ఱ 0/5 and today says 0/4. Day 1 counted letters. Today counts words, and మొఱ్ఱనాలకించి has ఱ twice.
+- CER counts every code point, including spaces, line breaks and vowel signs.
+- A word counts as kept only if the whole word is right, so one other wrong letter also makes it a miss.
+- Still only one page, and the gold text has known mistakes.
+
+**Learned:**
+- CER = edits ÷ gold length.
+- Edit distance fills a table, and each box uses only three neighbours: up, left and diagonal.
+
+**My answer (in my words):** Why do we divide by the gold length and not the OCR length?
+- (Not answered yet.)
+
+**Next:**
+- Run the same score on more pages.
