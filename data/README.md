@@ -41,3 +41,14 @@ Some pages dropped printed letters, mainly the arasunna (U+0C01).
   the page and its list of contributors.
 - OCR tools: Tesseract (Apache-2.0), Arjuna-OCR (https://huggingface.co/anandkaman/arjuna-ocr-te-en)
   and harsha-desaraju's Telugu OCR (https://huggingface.co/harsha-desaraju/telugu-ocr-model).
+
+## corpus: training text
+Validated pages from 7 other books (1901 to 1950), fetched by `fetch_corpus.py`. Only pages that contain
+ఱ or ఁ are kept. `manifest.json` gives the book, page, year, licence and first line of every page.
+No test or validation book is in it, and none of the 7 file names is in harsha's known training list
+(that list is missing about 15 names).
+
+- Five books are marked public domain on Wikimedia Commons. `nyayamulu` and `vruksha` are CC BY-SA 3.0.
+- The transcriptions are by Telugu Wikisource contributors (CC BY-SA).
+- Not ready for training: about a third of the lines still have wiki markup in them (nearly half in
+  `brahmottara`), and there is some English. It has not been checked against the scans.

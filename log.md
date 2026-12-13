@@ -155,3 +155,18 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Collect training text from books that are not test or validation books, then train the real tokenizer.
+
+### Added later on 2026-12-13: training text
+
+**Did:**
+- Added `fetch_corpus.py` and fetched old-spelling text from 7 books that are not test or validation books.
+
+**Result:**
+- 904 pages, 814,386 characters, with 1,486 ఱ and 7,366 ఁ. About 0.9 MB of mobile data used.
+
+**Problems / risks:**
+- Not ready for training: about a third of the lines still have wiki markup in them, and there is some English. Clean it first.
+- The text is not checked against the scans, so some printed ఁ may be missing.
+
+**Next:**
+- Clean the text and do the other data work once there is proper Wi-Fi.
