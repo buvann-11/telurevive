@@ -13,6 +13,13 @@ Never train on these pages or books.
 - `*_tesseract.txt`, `*_arjuna.txt`, `*_harsha.txt`: output of each OCR tool
 - `manifest.json`: source file, page number and revision id
 
+- `flagged_words.csv`, `flag_summary.md`: made by `python3 tools/flag_words.py`. Words where
+  Arjuna and harsha agree with each other but not with the gold text.
+
+## cp1: 3 of the same test pages, with Gemini
+Used by `tools/faithfulness.py`. `*_ocr.txt` is raw Tesseract output and `*_gemini.txt` is
+Gemini's correction of it. Results are in `faithfulness.md`.
+
 ## validation: 10 pages
 For tuning, never for final results. Do not train on these two books.
 

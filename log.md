@@ -115,3 +115,24 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Build the tool that marks words where the gold text and the OCR tools disagree.
+
+### Added later on 2026-12-13: two checking tools
+
+**Did:**
+- Added `tools/flag_words.py`. It marks words where Arjuna and harsha agree with each other but not with the gold text.
+- Added `tools/faithfulness.py`. It counts modernised words, words that match nothing, and ఱ/ఁ words kept.
+
+**Result:**
+- 97 of 1971 gold words are flagged on the 20 test pages. In 41 of them, the only difference is an ఁ that both tools read and the gold text does not have.
+- On 3 pages, Gemini fixing Tesseract's text kept 7/17 ఱ words and 15/46 ఁ words. harsha kept 14/17 and 39/46.
+
+**Example (gold → both OCR tools):**
+- మనకు → మనకుఁ (p.13 of Andhrula Charitramu)
+
+**Problems / risks:**
+- A flag is not proof. Both tools can make the same mistake, so each word must be checked on the scan.
+- Words where the two tools disagree with each other are never flagged, so 97 is not the full count of gold errors.
+- The Gemini test is only 3 pages.
+
+**Next:**
+- Check the 97 flagged words against the scans, starting with the 41 ఁ words.
