@@ -34,7 +34,20 @@ Known limits:
 - No single-letter ఱ mistake by harsha was seen twice, so none is in the table. `--modernise` can add
   ఱ → ర damage, but that rate is chosen by hand, not measured.
 
+## restore: the simple method a bigger model must beat
+Takes text where the old letters were lost (ఁ dropped, ఱ turned into ర) and puts them back by
+remembering how each word was spelled in old books. Training text: `data/corpus_clean`. The 3 test
+books are used only for scoring.
+
+    python3 src/restore/run.py
+
+Results are in `src/restore/results.md`. On 10 test pages with the old letters removed by rule, it
+fixed 20 of 158 words and wrongly changed 10 (dictionary + next word). Only 34 of the 158 old
+spellings appear anywhere in the training text, so a word list alone cannot do much better.
+It fixed none of the 14 words in the small Gemini test.
+
 ## Tests
 
     python3 -m pytest -q src/bpe
     python3 -m pytest -q src/synth
+    python3 -m pytest -q src/restore

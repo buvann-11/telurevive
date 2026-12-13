@@ -52,3 +52,11 @@ No test or validation book is in it, and none of the 7 file names is in harsha's
 - The transcriptions are by Telugu Wikisource contributors (CC BY-SA).
 - Not ready for training: about a third of the lines still have wiki markup in them (nearly half in
   `brahmottara`), and there is some English. It has not been checked against the scans.
+
+## corpus_clean: the same text without markup
+Made by `python3 clean_corpus.py`. Use this one for training. 15,343 lines from 6 books; `counts.json`
+has the number of words with each old letter.
+
+- `vemana` is left out: a note in that book says its editor removed the letter ఱ on purpose.
+- `subhadra` and `vruksha` have almost no ఁ, so they may teach a model to leave it out.
+- Lines with any English letters were dropped. Verse lines can end in the middle of a word.

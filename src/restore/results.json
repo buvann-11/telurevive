@@ -1,0 +1,101 @@
+{
+ "A synthetic (rule-modernised gold) | do nothing": {
+  "words": 1026,
+  "need": 158,
+  "changed": 0,
+  "fixed": 0,
+  "correct_changes": 0,
+  "wrong": 0,
+  "recall": 0.0,
+  "precision": NaN,
+  "pages": 10
+ },
+ "A synthetic (rule-modernised gold) | dictionary + next word": {
+  "words": 1026,
+  "need": 158,
+  "changed": 30,
+  "fixed": 20,
+  "correct_changes": 20,
+  "wrong": 10,
+  "recall": 0.127,
+  "precision": 0.667,
+  "pages": 10
+ },
+ "A synthetic (rule-modernised gold) | + suffix backoff": {
+  "words": 1026,
+  "need": 158,
+  "changed": 31,
+  "fixed": 20,
+  "correct_changes": 20,
+  "wrong": 11,
+  "recall": 0.127,
+  "precision": 0.645,
+  "pages": 10
+ },
+ "B Gemini output | do nothing": {
+  "words": 205,
+  "need": 14,
+  "changed": 0,
+  "fixed": 0,
+  "correct_changes": 0,
+  "wrong": 0,
+  "recall": 0.0,
+  "precision": NaN,
+  "pages": 3
+ },
+ "B Gemini output | dictionary + next word": {
+  "words": 205,
+  "need": 14,
+  "changed": 4,
+  "fixed": 0,
+  "correct_changes": 0,
+  "wrong": 4,
+  "recall": 0.0,
+  "precision": 0.0,
+  "pages": 3
+ },
+ "B Gemini output | + suffix backoff": {
+  "words": 205,
+  "need": 14,
+  "changed": 4,
+  "fixed": 0,
+  "correct_changes": 0,
+  "wrong": 4,
+  "recall": 0.0,
+  "precision": 0.0,
+  "pages": 3
+ },
+ "C Wikisource-dropped gold | do nothing": {
+  "words": 393,
+  "need": 29,
+  "changed": 0,
+  "fixed": 0,
+  "correct_changes": 0,
+  "wrong": 0,
+  "recall": 0.0,
+  "precision": NaN,
+  "pages": 9
+ },
+ "C Wikisource-dropped gold | dictionary + next word": {
+  "words": 393,
+  "need": 29,
+  "changed": 5,
+  "fixed": 2,
+  "correct_changes": 2,
+  "wrong": 3,
+  "recall": 0.069,
+  "precision": 0.4,
+  "pages": 9
+ },
+ "C Wikisource-dropped gold | + suffix backoff": {
+  "words": 393,
+  "need": 29,
+  "changed": 5,
+  "fixed": 2,
+  "correct_changes": 2,
+  "wrong": 3,
+  "recall": 0.069,
+  "precision": 0.4,
+  "pages": 9
+ }
+}

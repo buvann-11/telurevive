@@ -1,0 +1,44 @@
+{
+ "brahmottara": {
+  "lines": 8090,
+  "words": 27581,
+  "rra_words": 389,
+  "arasunna_words": 4118
+ },
+ "nyayamulu": {
+  "lines": 1934,
+  "words": 11126,
+  "rra_words": 382,
+  "arasunna_words": 380
+ },
+ "subhadra": {
+  "lines": 667,
+  "words": 3486,
+  "rra_words": 73,
+  "arasunna_words": 4
+ },
+ "tirumala": {
+  "lines": 519,
+  "words": 8691,
+  "rra_words": 122,
+  "arasunna_words": 286
+ },
+ "venkatachala": {
+  "lines": 3843,
+  "words": 14652,
+  "rra_words": 350,
+  "arasunna_words": 2035
+ },
+ "vruksha": {
+  "lines": 290,
+  "words": 2893,
+  "rra_words": 45,
+  "arasunna_words": 0
+ },
+ "total": {
+  "lines": 15343,
+  "words": 68429,
+  "rra_words": 1361,
+  "arasunna_words": 6823
+ }
+}

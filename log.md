@@ -170,3 +170,21 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Clean the text and do the other data work once there is proper Wi-Fi.
+
+### Added later on 2026-12-13: clean text and a simple baseline
+
+**Did:**
+- Added `clean_corpus.py`, which removes the wiki markup. It needs no internet.
+- Added `src/restore`, a simple method that puts lost old letters back from a remembered word list. Its 10 checks pass (run with the same stand-in for pytest).
+
+**Result:**
+- Clean text: 15,343 lines and 68,429 words from 6 books. 1,361 words have ఱ and 6,823 have ఁ.
+- On 10 test pages with the old letters removed on purpose, the method fixed 20 of 158 words (13%) and wrongly changed 10. With only the 10 validation pages to learn from, an earlier run fixed 1 of 158.
+
+**Problems / risks:**
+- Only 34 of the 158 old spellings appear in the training text. More text, or a model that learns patterns inside words, is needed.
+- It fixed 0 of 14 words in Gemini's output and wrongly changed 4. That test is very small.
+- The Vemana book is left out, because its editor removed ఱ on purpose.
+
+**Next:**
+- Check the first words on the check sheet against the scans.
