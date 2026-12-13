@@ -136,3 +136,4 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Check the 97 flagged words against the scans, starting with the 41 ఁ words.
+- Use `check_sheet/check_sheet.pdf` for this (7 pages, made by `tools/make_check_sheet.py`). Nothing on it has been checked yet.
