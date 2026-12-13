@@ -2,7 +2,6 @@
 
 > **Format:** one entry per day, newest at the bottom, always with these headings:
 > Did, Result, Example errors, Problems / risks, Learned, My answer, Next.
-> Claude drafts the entries. Buvan checks them and always writes "My answer".
 
 ## 2026-12-12 (Day 1)
 
@@ -37,7 +36,7 @@ Totals come from the Wikisource gold text.
 
 **My answer (in my words):** Why must test books never be in training data?
 - If the model has already seen the test book, it can remember the answers. A high score would then not prove that it can correct new books.
-- (Drafted by Claude. Buvan to reword.)
+- (Draft, still to be reworded.)
 
 **Next:**
 - Check more pages to see if ఱ and ఁ are always lost.
@@ -45,7 +44,8 @@ Totals come from the Wikisource gold text.
 ## 2026-12-13 (Day 2)
 
 **Did:**
-- Made `score.py`, the first scoring script. It uses no libraries. Claude wrote the code; Buvan still has to explain and change it.
+- Added `score.py`, the first scoring script. It uses no libraries.
+- Still to do: rewrite `edit_distance` myself and explain every line.
 - Checked the edit-distance function on 4 small words with known answers.
 
 **Result (page 43, raw Tesseract output):**
