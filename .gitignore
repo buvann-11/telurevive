@@ -1,1 +1,5 @@
 papers/
+__pycache__/
+# made by the code, not stored here
+telugu_bpe.json
+pairs.jsonl

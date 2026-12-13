@@ -137,3 +137,21 @@ Totals come from the Wikisource gold text.
 **Next:**
 - Check the 97 flagged words against the scans, starting with the 41 ఁ words.
 - Use `check_sheet/check_sheet.pdf` for this (7 pages, made by `tools/make_check_sheet.py`). Nothing on it has been checked yet.
+
+### Added later on 2026-12-13: tokenizer and practice pairs
+
+**Did:**
+- Added `src/bpe`, a Telugu tokenizer, and `src/synth`, which makes practice pairs. `src/README.md` explains both.
+
+**Result:**
+- All checks pass: 11 for the tokenizer and 12 for the practice pairs. pytest is not installed on the Mac yet, so a small stand-in ran the same test functions. Run real pytest once there is Wi-Fi.
+- The measured error table came out the same when run again on the Mac.
+- The trained demo tokenizer and demo pairs are not stored. They were made from test and validation pages.
+
+**Problems / risks:**
+- harsha rarely gets ఱ itself wrong. Most ఱ words it misses have another mistake in them. So a model that only restores old letters may have little to fix.
+- There is no training text yet.
+- The error rates come from test pages and must be measured again on validation pages.
+
+**Next:**
+- Collect training text from books that are not test or validation books, then train the real tokenizer.
