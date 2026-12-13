@@ -1,0 +1,195 @@
+{
+ "seed": 42,
+ "total_bytes": 7333894,
+ "pages": [
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 13,
+   "revid": 226372,
+   "chars": 1265,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page13-1280px-Andhrula_Charitramu_Part-1.pdf.jpg",
+   "image_bytes": 436486,
+   "small500": {
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page13-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_bytes": 103168
+   }
+  },
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 22,
+   "revid": 226473,
+   "chars": 1300,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page22-1280px-Andhrula_Charitramu_Part-1.pdf.jpg",
+   "image_bytes": 408216,
+   "small500": {
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page22-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_bytes": 96000
+   }
+  },
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 169,
+   "revid": 226416,
+   "chars": 1569,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page169-1280px-Andhrula_Charitramu_Part-1.pdf.jpg",
+   "image_bytes": 448969,
+   "small500": {
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page169-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_bytes": 107388
+   }
+  },
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 234,
+   "revid": 226489,
+   "chars": 1590,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page234-1280px-Andhrula_Charitramu_Part-1.pdf.jpg",
+   "image_bytes": 445700,
+   "small500": {
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page234-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_bytes": 107037
+   }
+  },
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 268,
+   "revid": 226526,
+   "chars": 1469,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page268-1280px-Andhrula_Charitramu_Part-1.pdf.jpg",
+   "image_bytes": 420162,
+   "small500": {
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page268-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_bytes": 102264
+   }
+  },
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 299,
+   "revid": 226560,
+   "chars": 1666,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page299-1280px-Andhrula_Charitramu_Part-1.pdf.jpg",
+   "image_bytes": 482306,
+   "small500": {
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page299-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_bytes": 117229
+   }
+  },
+  {
+   "book": "gee",
+   "file": "Geetanjali_(Telugu).pdf",
+   "page": 18,
+   "revid": 491752,
+   "chars": 820,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Geetanjali_%28Telugu%29.pdf/page18-1280px-Geetanjali_%28Telugu%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 273356
+  },
+  {
+   "book": "gee",
+   "file": "Geetanjali_(Telugu).pdf",
+   "page": 34,
+   "revid": 493583,
+   "chars": 840,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Geetanjali_%28Telugu%29.pdf/page34-960px-Geetanjali_%28Telugu%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 183164
+  },
+  {
+   "book": "gee",
+   "file": "Geetanjali_(Telugu).pdf",
+   "page": 47,
+   "revid": 493849,
+   "chars": 838,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Geetanjali_%28Telugu%29.pdf/page47-1280px-Geetanjali_%28Telugu%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 256888
+  },
+  {
+   "book": "gee",
+   "file": "Geetanjali_(Telugu).pdf",
+   "page": 52,
+   "revid": 493862,
+   "chars": 828,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Geetanjali_%28Telugu%29.pdf/page52-960px-Geetanjali_%28Telugu%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 185687
+  },
+  {
+   "book": "gee",
+   "file": "Geetanjali_(Telugu).pdf",
+   "page": 74,
+   "revid": 500011,
+   "chars": 792,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Geetanjali_%28Telugu%29.pdf/page74-960px-Geetanjali_%28Telugu%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 179664
+  },
+  {
+   "book": "gee",
+   "file": "Geetanjali_(Telugu).pdf",
+   "page": 95,
+   "revid": 500299,
+   "chars": 824,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Geetanjali_%28Telugu%29.pdf/page95-960px-Geetanjali_%28Telugu%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 221708
+  },
+  {
+   "book": "kri",
+   "file": "Krxshhiivaludu_(1924).pdf",
+   "page": 12,
+   "revid": 231992,
+   "chars": 1011,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Krxshhiivaludu_%281924%29.pdf/page12-1920px-Krxshhiivaludu_%281924%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 611077
+  },
+  {
+   "book": "kri",
+   "file": "Krxshhiivaludu_(1924).pdf",
+   "page": 16,
+   "revid": 231996,
+   "chars": 1045,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Krxshhiivaludu_%281924%29.pdf/page16-1920px-Krxshhiivaludu_%281924%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 605837
+  },
+  {
+   "book": "kri",
+   "file": "Krxshhiivaludu_(1924).pdf",
+   "page": 18,
+   "revid": 231998,
+   "chars": 1027,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Krxshhiivaludu_%281924%29.pdf/page18-1920px-Krxshhiivaludu_%281924%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 479558
+  },
+  {
+   "book": "kri",
+   "file": "Krxshhiivaludu_(1924).pdf",
+   "page": 41,
+   "revid": 232017,
+   "chars": 1050,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Krxshhiivaludu_%281924%29.pdf/page41-1920px-Krxshhiivaludu_%281924%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 520683
+  },
+  {
+   "book": "kri",
+   "file": "Krxshhiivaludu_(1924).pdf",
+   "page": 44,
+   "revid": 188939,
+   "chars": 764,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Krxshhiivaludu_%281924%29.pdf/page44-1920px-Krxshhiivaludu_%281924%29.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 389967
+  }
+ ],
+ "rejected": [
+  {
+   "book": "and",
+   "file": "Andhrula_Charitramu_Part-1.pdf",
+   "page": 418,
+   "revid": 226693,
+   "chars": 1219,
+   "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andhrula_Charitramu_Part-1.pdf/page418-500px-Andhrula_Charitramu_Part-1.pdf.jpg?utm_source=te.wikisource.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_bytes": 82889,
+   "reason": "publisher advertisement, not body text; replaced by next page in seed-42 shuffle"
+  }
+ ]
+}

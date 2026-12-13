@@ -1,0 +1,75 @@
+{
+ "seed": 42,
+ "pages": [
+  {
+   "book": "kan",
+   "file": "Kankanamu020631mbp.pdf",
+   "page": 14,
+   "revid": 230942,
+   "licence": "Public domain"
+  },
+  {
+   "book": "kan",
+   "file": "Kankanamu020631mbp.pdf",
+   "page": 28,
+   "revid": 230957,
+   "licence": "Public domain"
+  },
+  {
+   "book": "kan",
+   "file": "Kankanamu020631mbp.pdf",
+   "page": 20,
+   "revid": 230949,
+   "licence": "Public domain"
+  },
+  {
+   "book": "kan",
+   "file": "Kankanamu020631mbp.pdf",
+   "page": 18,
+   "revid": 230946,
+   "licence": "Public domain"
+  },
+  {
+   "book": "kan",
+   "file": "Kankanamu020631mbp.pdf",
+   "page": 33,
+   "revid": 230963,
+   "licence": "Public domain"
+  },
+  {
+   "book": "vem",
+   "file": "Srivemanayogijiv00unknsher.pdf",
+   "page": 30,
+   "revid": 235827,
+   "licence": "Public domain"
+  },
+  {
+   "book": "vem",
+   "file": "Srivemanayogijiv00unknsher.pdf",
+   "page": 12,
+   "revid": 235807,
+   "licence": "Public domain"
+  },
+  {
+   "book": "vem",
+   "file": "Srivemanayogijiv00unknsher.pdf",
+   "page": 19,
+   "revid": 235814,
+   "licence": "Public domain"
+  },
+  {
+   "book": "vem",
+   "file": "Srivemanayogijiv00unknsher.pdf",
+   "page": 6,
+   "revid": 277914,
+   "licence": "Public domain"
+  },
+  {
+   "book": "vem",
+   "file": "Srivemanayogijiv00unknsher.pdf",
+   "page": 35,
+   "revid": 235832,
+   "licence": "Public domain"
+  }
+ ]
+}

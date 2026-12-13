@@ -77,3 +77,41 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Run the same score on more pages.
+
+## 2026-12-13 (Day 3, done a day early)
+
+**Did:**
+- Extended `score.py` from 1 page to 20 pages and 3 OCR tools. It still needs no installs.
+- Checked it against the 12 Dec reference scores: all 60 page scores match (20 pages × 3 tools).
+- Added `fetch_validation.py` and fetched 10 validation pages (text only) from 2 other books.
+- Wrote `data/README.md` with sources and licences.
+
+**Result (20 pages, 3 test books):**
+
+| Tool | CER | CER, all lines | ఱ words kept | ఁ words kept* |
+|---|---|---|---|---|
+| Tesseract | 27.8% | 28.2% | 0/58 | 0/135 |
+| Arjuna | 11.3% | 12.1% | 28/58 | 98/135 |
+| harsha | 5.1% | 5.8% | 46/58 | 119/135 |
+
+\* Only on pages where the gold text has at least 5 ఁ.
+
+**Example errors (gold → OCR):**
+- None new today. Today was about checking the scorer.
+
+**Problems / risks:**
+- "CER" skips OCR lines that match nothing on the page, such as headers. This makes every tool look slightly better, so "CER, all lines" is shown next to it.
+- Punctuation and digits are not scored.
+- Day 2's 50.6% for p.43 was raw text with everything counted. Today's method is different, so the two numbers cannot be compared.
+- The gold text is still not checked against the scans.
+- Validation book `vem` has no ఁ at all in its 5 pages. Check the scans to see if the proofreaders dropped it.
+
+**Learned:**
+- Pooled CER = all edits ÷ all gold letters, so long pages count more than short ones.
+- Test pages are for the final score. Validation pages are for tuning.
+
+**My answer (in my words):** Why do we keep validation books separate from test books?
+- (Not answered yet.)
+
+**Next:**
+- Build the tool that marks words where the gold text and the OCR tools disagree.
