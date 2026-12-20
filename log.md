@@ -205,3 +205,32 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Train on the 6 clean books and score on the validation pages. The number to beat on the test pages is the simple method's 20 of 158.
+
+## 2026-12-20 (Day 4)
+
+**Did:**
+- Connected the tokenizer to the transformer and added the real training code in `src/model`: `prepare.py`, `train_restore.py`, `restorer.py` and `evaluate_restore.py`.
+- Limited the model so it can only add ఁ or turn ర into ఱ. It cannot change any other letter.
+
+**Result:**
+- 20,328 training pieces and 809 held-out pieces, from 4 books.
+- All checks pass with real pytest: 11 tokenizer, 12 practice pairs, 10 simple method, 16 model.
+- Very short trial runs (4 of up to 30 rounds) show the model is learning: held-out loss fell every round. These runs were only to test the code.
+
+**Example errors:**
+- None yet. The full training has not been run.
+
+**Problems / risks:**
+- In the trial runs the model still made more wrong changes than right ones on the validation pages when it was eager.
+- Only 45 words on the validation pages need an old letter, so the numbers there are rough.
+- The gold text is still not checked against the scans.
+
+**Learned:**
+- Books with the ఁ dropped teach the wrong habit, so two books are left out of training.
+- Using one shared letter table for input and output gave a lower held-out loss with the tokenizer (0.25 against 0.29) after 4 rounds.
+
+**My answer (in my words):** Why is the model not allowed to change other letters?
+- (Not answered yet.)
+
+**Next:**
+- Run the full training for both versions, then compare with the simple method's 20 of 158.

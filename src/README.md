@@ -49,8 +49,10 @@ It fixed none of the 14 words in the small Gemini test.
 
 ## model: small transformer
 Reads text without the old letters and writes it out again with them. The attention, masks and
-encoder/decoder layers are written in `model.py`; only the basic layers come from MLX. It works one
-character at a time for now; the tokenizer above is not connected yet.
+encoder/decoder layers are written in `model.py`; only the basic layers come from MLX. It can read
+single characters or the pieces made by the tokenizer above.
+
+**First check: can it learn 100 pairs by heart?**
 
     python3 src/synth/make_pairs.py --out src/model/pairs.jsonl --modernise 1.0 data/corpus_clean/brahmottara.txt
     python3 src/model/train.py
@@ -58,6 +60,23 @@ character at a time for now; the tokenizer above is not connected yet.
 Settings are in `config.toml`. The first check is learning 100 training pairs by heart: it got all
 100 exactly right (`overfit_result.json`, 9 seconds on the M4). This only shows that the code works.
 It says nothing yet about new text.
+
+**Real training.** Set up once with
+`/opt/homebrew/bin/python3.14 -m venv --system-site-packages .venv && .venv/bin/pip install mlx numpy pytest`.
+
+    .venv/bin/python src/model/prepare.py                            # pairs and tokenizer, about 1 minute
+    .venv/bin/python src/model/train_restore.py --tokenizer bpe      # up to 10 minutes on the M4
+    .venv/bin/python src/model/train_restore.py --tokenizer char     # up to 25 minutes on the M4
+    .venv/bin/python src/model/evaluate_restore.py                   # compare with the simple method
+
+- Settings are in `restore.toml`. Models and loss logs go to `runs/` (not stored in the repo).
+- 4 of the 6 clean books are used. `subhadra` and `vruksha` have almost no ఁ, so they would teach the
+  model to leave it out. The simple method still learns from all 6.
+- 5% of the text is held out, in blocks of 50 lines, to decide when to stop. The tokenizer sees only
+  the other 95%.
+- The model may only add ఁ or turn ర into ఱ (`restorer.py`). It cannot change, drop or add words.
+- How eager it is to add old letters is picked on the 5 Kankanamu validation pages, never on test pages.
+- The code should also run on an NVIDIA GPU with `pip install "mlx[cuda]"`. That has not been tried.
 
 ## Tests
 

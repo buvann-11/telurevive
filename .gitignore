@@ -3,3 +3,7 @@ __pycache__/
 # made by the code, not stored here
 telugu_bpe.json
 pairs.jsonl
+.venv/
+# training data and trained models made by src/model, not stored here
+src/model/data/
+runs/

@@ -2,7 +2,7 @@
 
 Only nn.Linear, nn.Embedding and nn.LayerNorm are taken from MLX; attention, positional
 encoding, masks and the encoder/decoder blocks are written here ("Attention Is All You Need").
-Tokens are characters for now (vocab.py); the project's own BPE can replace them later.
+Tokens are characters or the project's own BPE pieces (vocab.py).
 """
 import math
 
@@ -111,17 +111,19 @@ class DecoderLayer(nn.Module):
 
 class Seq2SeqTransformer(nn.Module):
     def __init__(self, vocab_size, d_model=128, n_heads=4, n_layers=2, d_ff=512,
-                 dropout=0.0, max_len=1024, pad_id=0):
+                 dropout=0.0, max_len=1024, pad_id=0, shared=False):
         super().__init__()
         self.pad_id = pad_id
         self.d_model = d_model
         self.src_emb = nn.Embedding(vocab_size, d_model)
-        self.tgt_emb = nn.Embedding(vocab_size, d_model)
+        self.shared = shared        # True: input, output and prediction use one letter table
+        if not shared:
+            self.tgt_emb = nn.Embedding(vocab_size, d_model)
+            self.out = nn.Linear(d_model, vocab_size)
         self.pos = sinusoidal_positions(max_len, d_model)   # plain array: not trained
         self.enc = [EncoderLayer(d_model, n_heads, d_ff, dropout) for _ in range(n_layers)]
         self.dec = [DecoderLayer(d_model, n_heads, d_ff, dropout) for _ in range(n_layers)]
         self.enc_ln, self.dec_ln = nn.LayerNorm(d_model), nn.LayerNorm(d_model)
-        self.out = nn.Linear(d_model, vocab_size)
         self.freeze(keys=["pos"], strict=False)
 
     def embed(self, emb, tokens):
@@ -138,10 +140,11 @@ class Seq2SeqTransformer(nn.Module):
     def decode(self, tgt_in, memory, src_mask):
         T = tgt_in.shape[1]
         tgt_mask = causal_mask(T)[None, None] + padding_mask(tgt_in, self.pad_id)
-        y = self.embed(self.tgt_emb, tgt_in)
+        y = self.embed(self.src_emb if self.shared else self.tgt_emb, tgt_in)
         for layer in self.dec:
             y = layer(y, memory, tgt_mask, src_mask)
-        return self.out(self.dec_ln(y))                       # (B, T, vocab) logits
+        y = self.dec_ln(y)
+        return self.src_emb.as_linear(y) if self.shared else self.out(y)   # (B, T, vocab) logits
 
     def __call__(self, src, tgt_in):
         memory, src_mask = self.encode(src)

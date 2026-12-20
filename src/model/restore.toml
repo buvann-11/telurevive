@@ -1,0 +1,31 @@
+# Settings for training the old-letter model (prepare.py and train_restore.py).
+seed = 42
+
+[data]
+# Left out: these two books have almost no ఁ (4 and 0 words), so they would teach the model to leave it out.
+skip_books = ["subhadra", "vruksha"]
+max_chars = 100         # long lines are cut into pieces of at most this many characters
+block_lines = 50        # lines are held out in blocks, so neighbouring lines stay together
+held_out = 0.05         # share of blocks kept aside to decide when to stop
+
+[bpe]
+vocab = 4000
+
+[model]
+d_model = 192
+n_heads = 6
+n_layers = 3            # encoder layers = decoder layers
+d_ff = 768
+dropout = 0.2
+max_len = 512           # tokens
+shared = true           # one letter table for input and output: makes copying easier to learn
+
+[train]
+epochs = 30             # one epoch = one pass over all training pieces
+patience = 5            # stop after this many epochs without improvement on held-out text
+batch_size = 64
+lr = 0.0005
+warmup_steps = 400
+weight_decay = 0.01
+clip_norm = 1.0
+log_every = 50
