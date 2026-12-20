@@ -1,0 +1,462 @@
+{
+ "chosen": {
+  "transformer (bpe)": {
+   "bias": 1.5,
+   "validation": {
+    "-3.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 19,
+     "fixed": 13,
+     "correct_changes": 13,
+     "wrong": 6,
+     "recall": 0.289,
+     "precision": 0.684
+    },
+    "-2.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 22,
+     "fixed": 13,
+     "correct_changes": 13,
+     "wrong": 9,
+     "recall": 0.289,
+     "precision": 0.591
+    },
+    "-2.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 23,
+     "fixed": 14,
+     "correct_changes": 14,
+     "wrong": 9,
+     "recall": 0.311,
+     "precision": 0.609
+    },
+    "-1.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 26,
+     "fixed": 16,
+     "correct_changes": 16,
+     "wrong": 10,
+     "recall": 0.356,
+     "precision": 0.615
+    },
+    "-1.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 29,
+     "fixed": 18,
+     "correct_changes": 18,
+     "wrong": 11,
+     "recall": 0.4,
+     "precision": 0.621
+    },
+    "-0.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 32,
+     "fixed": 20,
+     "correct_changes": 20,
+     "wrong": 12,
+     "recall": 0.444,
+     "precision": 0.625
+    },
+    "0.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 32,
+     "fixed": 20,
+     "correct_changes": 20,
+     "wrong": 12,
+     "recall": 0.444,
+     "precision": 0.625
+    },
+    "0.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 34,
+     "fixed": 20,
+     "correct_changes": 20,
+     "wrong": 14,
+     "recall": 0.444,
+     "precision": 0.588
+    },
+    "1.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 35,
+     "fixed": 22,
+     "correct_changes": 22,
+     "wrong": 13,
+     "recall": 0.489,
+     "precision": 0.629
+    },
+    "1.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 38,
+     "fixed": 24,
+     "correct_changes": 24,
+     "wrong": 14,
+     "recall": 0.533,
+     "precision": 0.632
+    },
+    "2.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 48,
+     "fixed": 27,
+     "correct_changes": 27,
+     "wrong": 21,
+     "recall": 0.6,
+     "precision": 0.562
+    },
+    "2.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 48,
+     "fixed": 26,
+     "correct_changes": 26,
+     "wrong": 22,
+     "recall": 0.578,
+     "precision": 0.542
+    },
+    "3.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 57,
+     "fixed": 24,
+     "correct_changes": 24,
+     "wrong": 33,
+     "recall": 0.533,
+     "precision": 0.421
+    }
+   }
+  },
+  "transformer (char)": {
+   "bias": -0.5,
+   "validation": {
+    "-3.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 6,
+     "fixed": 6,
+     "correct_changes": 6,
+     "wrong": 0,
+     "recall": 0.133,
+     "precision": 1.0
+    },
+    "-2.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 8,
+     "fixed": 6,
+     "correct_changes": 6,
+     "wrong": 2,
+     "recall": 0.133,
+     "precision": 0.75
+    },
+    "-2.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 11,
+     "fixed": 8,
+     "correct_changes": 8,
+     "wrong": 3,
+     "recall": 0.178,
+     "precision": 0.727
+    },
+    "-1.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 17,
+     "fixed": 11,
+     "correct_changes": 11,
+     "wrong": 6,
+     "recall": 0.244,
+     "precision": 0.647
+    },
+    "-1.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 27,
+     "fixed": 15,
+     "correct_changes": 15,
+     "wrong": 12,
+     "recall": 0.333,
+     "precision": 0.556
+    },
+    "-0.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 32,
+     "fixed": 20,
+     "correct_changes": 20,
+     "wrong": 12,
+     "recall": 0.444,
+     "precision": 0.625
+    },
+    "0.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 43,
+     "fixed": 24,
+     "correct_changes": 24,
+     "wrong": 19,
+     "recall": 0.533,
+     "precision": 0.558
+    },
+    "0.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 54,
+     "fixed": 27,
+     "correct_changes": 27,
+     "wrong": 27,
+     "recall": 0.6,
+     "precision": 0.5
+    },
+    "1.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 65,
+     "fixed": 29,
+     "correct_changes": 29,
+     "wrong": 36,
+     "recall": 0.644,
+     "precision": 0.446
+    },
+    "1.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 72,
+     "fixed": 29,
+     "correct_changes": 29,
+     "wrong": 43,
+     "recall": 0.644,
+     "precision": 0.403
+    },
+    "2.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 81,
+     "fixed": 33,
+     "correct_changes": 33,
+     "wrong": 48,
+     "recall": 0.733,
+     "precision": 0.407
+    },
+    "2.5": {
+     "words": 424,
+     "need": 45,
+     "changed": 90,
+     "fixed": 33,
+     "correct_changes": 33,
+     "wrong": 57,
+     "recall": 0.733,
+     "precision": 0.367
+    },
+    "3.0": {
+     "words": 424,
+     "need": 45,
+     "changed": 101,
+     "fixed": 34,
+     "correct_changes": 34,
+     "wrong": 67,
+     "recall": 0.756,
+     "precision": 0.337
+    }
+   }
+  }
+ },
+ "validation": {
+  "do nothing": {
+   "words": 424,
+   "need": 45,
+   "changed": 0,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 0,
+   "recall": 0.0,
+   "precision": NaN
+  },
+  "simple word list": {
+   "words": 424,
+   "need": 45,
+   "changed": 3,
+   "fixed": 2,
+   "correct_changes": 2,
+   "wrong": 1,
+   "recall": 0.044,
+   "precision": 0.667
+  },
+  "transformer (bpe)": {
+   "words": 424,
+   "need": 45,
+   "changed": 38,
+   "fixed": 24,
+   "correct_changes": 24,
+   "wrong": 14,
+   "recall": 0.533,
+   "precision": 0.632
+  },
+  "transformer (char)": {
+   "words": 424,
+   "need": 45,
+   "changed": 32,
+   "fixed": 20,
+   "correct_changes": 20,
+   "wrong": 12,
+   "recall": 0.444,
+   "precision": 0.625
+  }
+ },
+ "test": {
+  "A synthetic (rule-modernised gold) | do nothing": {
+   "words": 1026,
+   "need": 158,
+   "changed": 0,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 0,
+   "recall": 0.0,
+   "precision": NaN,
+   "cer": 0.02415,
+   "pages": 10
+  },
+  "A synthetic (rule-modernised gold) | simple word list": {
+   "words": 1026,
+   "need": 158,
+   "changed": 30,
+   "fixed": 20,
+   "correct_changes": 20,
+   "wrong": 10,
+   "recall": 0.127,
+   "precision": 0.667,
+   "cer": 0.02264,
+   "pages": 10
+  },
+  "A synthetic (rule-modernised gold) | transformer (bpe)": {
+   "words": 1026,
+   "need": 158,
+   "changed": 172,
+   "fixed": 76,
+   "correct_changes": 76,
+   "wrong": 96,
+   "recall": 0.481,
+   "precision": 0.442,
+   "cer": 0.02867,
+   "pages": 10
+  },
+  "A synthetic (rule-modernised gold) | transformer (char)": {
+   "words": 1026,
+   "need": 158,
+   "changed": 95,
+   "fixed": 57,
+   "correct_changes": 57,
+   "wrong": 38,
+   "recall": 0.361,
+   "precision": 0.6,
+   "cer": 0.01907,
+   "pages": 10
+  },
+  "B Gemini output | do nothing": {
+   "words": 205,
+   "need": 14,
+   "changed": 0,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 0,
+   "recall": 0.0,
+   "precision": NaN,
+   "cer": 0.13664,
+   "pages": 3
+  },
+  "B Gemini output | simple word list": {
+   "words": 205,
+   "need": 14,
+   "changed": 4,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "cer": 0.13815,
+   "pages": 3
+  },
+  "B Gemini output | transformer (bpe)": {
+   "words": 205,
+   "need": 14,
+   "changed": 5,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "cer": 0.14005,
+   "pages": 3
+  },
+  "B Gemini output | transformer (char)": {
+   "words": 205,
+   "need": 14,
+   "changed": 5,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "cer": 0.13929,
+   "pages": 3
+  },
+  "C Wikisource-dropped gold | do nothing": {
+   "words": 393,
+   "need": 29,
+   "changed": 0,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 0,
+   "recall": 0.0,
+   "precision": NaN,
+   "cer": 0.06809,
+   "pages": 9
+  },
+  "C Wikisource-dropped gold | simple word list": {
+   "words": 393,
+   "need": 29,
+   "changed": 5,
+   "fixed": 2,
+   "correct_changes": 2,
+   "wrong": 3,
+   "recall": 0.069,
+   "precision": 0.4,
+   "cer": 0.06799,
+   "pages": 9
+  },
+  "C Wikisource-dropped gold | transformer (bpe)": {
+   "words": 393,
+   "need": 29,
+   "changed": 31,
+   "fixed": 11,
+   "correct_changes": 11,
+   "wrong": 20,
+   "recall": 0.379,
+   "precision": 0.355,
+   "cer": 0.07128,
+   "pages": 9
+  },
+  "C Wikisource-dropped gold | transformer (char)": {
+   "words": 393,
+   "need": 29,
+   "changed": 26,
+   "fixed": 12,
+   "correct_changes": 12,
+   "wrong": 14,
+   "recall": 0.414,
+   "precision": 0.462,
+   "cer": 0.06739,
+   "pages": 9
+  }
+ }
+}

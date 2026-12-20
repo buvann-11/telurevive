@@ -234,3 +234,35 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Run the full training for both versions, then compare with the simple method's 20 of 158.
+
+### Added later on 2026-12-20: full training and first comparison
+
+**Did:**
+- Trained both versions on the M4: word pieces (8.5 minutes) and single letters (20 minutes). Both stopped by themselves when the held-out loss stopped improving.
+- Compared them with the simple word list on the same 10 test pages. Full table in `src/model/results.md`.
+
+**Result:**
+
+| Method | Old letters put back | Words wrongly changed | CER |
+|---|---|---|---|
+| Do nothing | 0/158 | 0 | 2.42% |
+| Simple word list | 20/158 (13%) | 10 | 2.26% |
+| Transformer, single letters | 57/158 (36%) | 38 | 1.91% |
+| Transformer, word pieces | 76/158 (48%) | 96 | 2.87% |
+
+**Example errors (input → model):**
+- Word pieces, loan words: డక్కన్ → డఁక్కఁన్
+- Single letters, missed: వచ్చెఁ was left as వచ్చె
+- Counted wrong but maybe right: శ్రీరాముడు → శ్రీరాముఁడు. The scan of p.43 prints the ఁ, the gold text does not.
+
+**Problems / risks:**
+- On the validation pages the word-piece version looked slightly better (24 fixed, 14 wrong, against 20 and 12). On the test pages it was clearly worse. So the validation pages would have picked the wrong version. 45 words are too few to choose with.
+- Both versions fixed 0 of 14 words in Gemini's output and wrongly changed 5.
+- These test pages have now been looked at. Changes made because of these numbers must be checked on new pages.
+- One training run each, so some of the difference could be luck.
+
+**Learned:**
+- The model learned patterns that the word list cannot, such as -ఁబడు and వఱకు inside new words.
+
+**Next:**
+- Add more validation pages, and check the words counted as wrong against the scans.

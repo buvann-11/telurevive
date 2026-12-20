@@ -78,6 +78,10 @@ It says nothing yet about new text.
 - How eager it is to add old letters is picked on the 5 Kankanamu validation pages, never on test pages.
 - The code should also run on an NVIDIA GPU with `pip install "mlx[cuda]"`. That has not been tried.
 
+First result on the 10 test pages (`results.md`): the single-letter version put back 57 of 158 old
+letters and wrongly changed 38 words. The simple method got 20 and 10. The word-piece version put back
+76 but wrongly changed 96, 28 of them on one page full of English loan words.
+
 ## Tests
 
     python3 -m pytest -q src/bpe
