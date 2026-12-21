@@ -21,7 +21,11 @@ from bpe import TeluguBPE
 from make_pairs import make_pairs
 from restore import modernise
 
-DATA = os.path.join(HERE, "data")
+
+
+def data_folder(cfg):
+    """Where the prepared pairs of this settings file live."""
+    return os.path.join(HERE, cfg["data"].get("prepared", "data"))
 
 
 def cut(text, max_chars):
@@ -56,7 +60,9 @@ def main():
     ap.add_argument("--config", default=os.path.join(HERE, "restore.toml"))
     cfg = tomllib.load(open(ap.parse_args().config, "rb"))
     d = cfg["data"]
-    files = [f for f in sorted(glob.glob(os.path.join(ROOT, "data/corpus_clean/*.txt")))
+    DATA = data_folder(cfg)
+    files = [f for folder in d.get("folders", ["data/corpus_clean"])
+             for f in sorted(glob.glob(os.path.join(ROOT, folder, "*.txt")))
              if os.path.basename(f)[:-4] not in d["skip_books"]]
     pairs = make_pairs(files, cfg["seed"], strength=0.0, modernise=1.0)   # refuses test books
     assert all(p["src"] == modernise(p["tgt"]) for p in pairs)
@@ -80,7 +86,7 @@ def main():
 
     lines = [line for b in train_blocks for line in b]
     text = "\n".join(lines + [modernise(line) for line in lines])
-    tok = TeluguBPE().train(text, cfg["bpe"]["vocab"])
+    tok = TeluguBPE().train(text, cfg["bpe"]["vocab"], min_count=cfg["bpe"].get("min_count", 1))
     tok.save(os.path.join(DATA, "bpe.json"))
     print(f"tokenizer: {len(tok.unit2id)} single pieces + {len(tok.merges)} joined pieces")
 

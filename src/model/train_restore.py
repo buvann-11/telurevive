@@ -22,12 +22,12 @@ import mlx.optimizers as optim
 from mlx.utils import tree_flatten
 
 from model import Seq2SeqTransformer
+from prepare import data_folder
 from train import loss_fn, pad, set_seed
 from vocab import VOCABS, BPEVocab, CharVocab
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-DATA = os.path.join(HERE, "data")
 
 
 def build_model(cfg, vocab):
@@ -47,8 +47,8 @@ def load_run(run_dir):
     return model, vocab, cfg
 
 
-def read_pairs(name):
-    return [json.loads(line) for line in open(os.path.join(DATA, f"{name}.jsonl"), encoding="utf-8")]
+def read_pairs(folder, name):
+    return [json.loads(line) for line in open(os.path.join(folder, f"{name}.jsonl"), encoding="utf-8")]
 
 
 def encode_pairs(pairs, vocab, max_len):
@@ -99,7 +99,8 @@ def main():
     out = a.out or os.path.join(ROOT, "runs", a.tokenizer)
     os.makedirs(out, exist_ok=True)
 
-    train_pairs, held_pairs = read_pairs("train"), read_pairs("held_out")
+    DATA = data_folder(cfg)
+    train_pairs, held_pairs = read_pairs(DATA, "train"), read_pairs(DATA, "held_out")
     if a.tokenizer == "bpe":
         vocab = BPEVocab.load(os.path.join(DATA, "bpe.json"))
     else:

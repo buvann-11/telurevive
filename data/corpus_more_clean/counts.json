@@ -1,0 +1,234 @@
+{
+ "aranya": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 11827,
+  "words": 57980,
+  "rra_words": 1053,
+  "arasunna_words": 8087
+ },
+ "bala": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 12011,
+  "words": 56668,
+  "rra_words": 918,
+  "arasunna_words": 6947
+ },
+ "bhaskara": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 15491,
+  "words": 97369,
+  "rra_words": 2938,
+  "arasunna_words": 17476
+ },
+ "chandragupta": {
+  "pages": 147,
+  "pages_dropped": 0,
+  "lines": 481,
+  "words": 14785,
+  "rra_words": 375,
+  "arasunna_words": 1602
+ },
+ "delhi": {
+  "pages": 348,
+  "pages_dropped": 0,
+  "lines": 6904,
+  "words": 40546,
+  "rra_words": 612,
+  "arasunna_words": 3808
+ },
+ "ecchini": {
+  "pages": 176,
+  "pages_dropped": 0,
+  "lines": 1681,
+  "words": 21859,
+  "rra_words": 369,
+  "arasunna_words": 2515
+ },
+ "gandhi1": {
+  "pages": 331,
+  "pages_dropped": 0,
+  "lines": 1531,
+  "words": 40014,
+  "rra_words": 1328,
+  "arasunna_words": 3644
+ },
+ "gandhi2": {
+  "pages": 368,
+  "pages_dropped": 0,
+  "lines": 1682,
+  "words": 44906,
+  "rra_words": 1355,
+  "arasunna_words": 4591
+ },
+ "gopi1": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 14566,
+  "words": 92774,
+  "rra_words": 1973,
+  "arasunna_words": 14089
+ },
+ "gopi2": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 16628,
+  "words": 92270,
+  "rra_words": 2540,
+  "arasunna_words": 14192
+ },
+ "harisch": {
+  "pages": 11,
+  "pages_dropped": 0,
+  "lines": 180,
+  "words": 1056,
+  "rra_words": 9,
+  "arasunna_words": 117
+ },
+ "kasi1": {
+  "pages": 259,
+  "pages_dropped": 0,
+  "lines": 1820,
+  "words": 52304,
+  "rra_words": 652,
+  "arasunna_words": 5348
+ },
+ "kasi2": {
+  "pages": 60,
+  "pages_dropped": 0,
+  "lines": 329,
+  "words": 12486,
+  "rra_words": 125,
+  "arasunna_words": 1389
+ },
+ "kasi4": {
+  "pages": 275,
+  "pages_dropped": 0,
+  "lines": 2290,
+  "words": 61670,
+  "rra_words": 1498,
+  "arasunna_words": 6912
+ },
+ "kasi7": {
+  "pages": 284,
+  "pages_dropped": 0,
+  "lines": 5419,
+  "words": 53352,
+  "rra_words": 778,
+  "arasunna_words": 6056
+ },
+ "katha3": {
+  "pages": 292,
+  "pages_dropped": 0,
+  "lines": 1048,
+  "words": 34075,
+  "rra_words": 721,
+  "arasunna_words": 4452
+ },
+ "katha4": {
+  "pages": 387,
+  "pages_dropped": 0,
+  "lines": 1488,
+  "words": 45398,
+  "rra_words": 1019,
+  "arasunna_words": 5720
+ },
+ "lakshmana": {
+  "pages": 290,
+  "pages_dropped": 0,
+  "lines": 1474,
+  "words": 32997,
+  "rra_words": 995,
+  "arasunna_words": 3654
+ },
+ "rajasekhara": {
+  "pages": 196,
+  "pages_dropped": 0,
+  "lines": 823,
+  "words": 29930,
+  "rra_words": 893,
+  "arasunna_words": 2815
+ },
+ "rajasthan": {
+  "pages": 199,
+  "pages_dropped": 0,
+  "lines": 1298,
+  "words": 31685,
+  "rra_words": 785,
+  "arasunna_words": 4239
+ },
+ "ranganatha": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 15434,
+  "words": 121732,
+  "rra_words": 3199,
+  "arasunna_words": 23717
+ },
+ "shanti": {
+  "pages": 495,
+  "pages_dropped": 0,
+  "lines": 23319,
+  "words": 97583,
+  "rra_words": 2300,
+  "arasunna_words": 14416
+ },
+ "srinadha": {
+  "pages": 246,
+  "pages_dropped": 0,
+  "lines": 5239,
+  "words": 35577,
+  "rra_words": 514,
+  "arasunna_words": 3395
+ },
+ "sweeya": {
+  "pages": 12,
+  "pages_dropped": 0,
+  "lines": 56,
+  "words": 699,
+  "rra_words": 19,
+  "arasunna_words": 53
+ },
+ "vasu": {
+  "pages": 13,
+  "pages_dropped": 0,
+  "lines": 176,
+  "words": 1701,
+  "rra_words": 17,
+  "arasunna_words": 245
+ },
+ "vijaya": {
+  "pages": 289,
+  "pages_dropped": 0,
+  "lines": 5574,
+  "words": 30544,
+  "rra_words": 745,
+  "arasunna_words": 2918
+ },
+ "yuddha": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 11173,
+  "words": 59148,
+  "rra_words": 1282,
+  "arasunna_words": 7812
+ },
+ "yuddhap": {
+  "pages": 500,
+  "pages_dropped": 0,
+  "lines": 20288,
+  "words": 105062,
+  "rra_words": 3662,
+  "arasunna_words": 15797
+ },
+ "total": {
+  "pages": 8678,
+  "pages_dropped": 0,
+  "lines": 180230,
+  "words": 1366170,
+  "rra_words": 32674,
+  "arasunna_words": 186006
+ }
+}

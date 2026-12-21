@@ -1,0 +1,34 @@
+# Same model idea as restore.toml, trained on about 30 more books (data/corpus_more_clean).
+seed = 42
+
+[data]
+folders = ["data/corpus_clean", "data/corpus_more_clean"]
+prepared = "data_more"  # folder in src/model for the prepared pairs
+# These books have almost no ఁ, so they would teach the model to leave it out.
+skip_books = ["subhadra", "vruksha"]
+max_chars = 100
+block_lines = 50
+held_out = 0.02
+
+[bpe]
+vocab = 6000
+min_count = 5           # rarer syllables are split up instead of getting their own token
+
+[model]
+d_model = 256
+n_heads = 8
+n_layers = 3
+d_ff = 1024
+dropout = 0.1
+max_len = 512
+shared = true
+
+[train]
+epochs = 6
+patience = 2
+batch_size = 64
+lr = 0.0005
+warmup_steps = 1000
+weight_decay = 0.01
+clip_norm = 1.0
+log_every = 500

@@ -70,6 +70,10 @@ def main():
 
     simple = Restorer(use_suffix=False).fit(train_lines())
     systems = {"do nothing": lambda t: t, "simple word list": simple.restore}
+    more = sorted(glob.glob(os.path.join(ROOT, "data/corpus_more_clean/*.txt")))
+    if more:
+        lines = train_lines() + [line for f in more for line in open(f, encoding="utf-8").read().splitlines()]
+        systems["simple word list, more books"] = Restorer(use_suffix=False).fit(lines).restore
     val, chosen = validation_pages(), {}
     for run in runs:
         name = f"transformer ({os.path.basename(os.path.normpath(run))})"

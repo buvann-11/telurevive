@@ -6,5 +6,8 @@ pairs.jsonl
 .venv/
 # training data and trained models made by src/model, not stored here
 src/model/data/
+src/model/data_more/
 runs/
 scans/
+data/corpus_more/*.txt
+data/corpus_more_clean/*.txt

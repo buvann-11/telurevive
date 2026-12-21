@@ -9,7 +9,7 @@ syllable can never be cut in half, and old letters (ఱ, ఁ) are never split of
 
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 # ---------- 1. Telugu akshara (grapheme cluster) splitting ----------
 # Unicode Telugu block, by role:
@@ -85,16 +85,16 @@ class TeluguBPE:
         # ids 0..255 are reserved byte-fallback tokens, so ANY text round-trips exactly
 
     # --- training ---
-    def train(self, text, vocab_size=1000, verbose=False):
+    def train(self, text, vocab_size=1000, verbose=False, min_count=1):
+        # min_count: an akshara seen fewer times than this gets no token of its own; it is split up
         # Base vocabulary: every single Telugu code point, printable ASCII, every
         # akshara and character seen in the training text. Sorted -> deterministic ids.
         base = set()
         base.update(chr(c) for c in range(0x0C00, 0x0C80))
         base.update(chr(c) for c in range(0x20, 0x7F))
         base.update(["\n", "\t"])
-        for ch in chunks(text):
-            base.update(aksharas(ch))
-            base.update(ch)
+        base.update(text)
+        base.update(a for a, n in Counter(aksharas(text)).items() if n >= min_count)
         units = sorted(base)
         if vocab_size < len(units):
             raise ValueError(f"vocab_size {vocab_size} < base vocab {len(units)}")
@@ -102,25 +102,40 @@ class TeluguBPE:
         self.merges = {}
 
         # Each distinct chunk is trained once, weighted by how often it occurs (fast).
-        seqs = Counter(tuple(self.unit2id[a] for a in aksharas(ch)) for ch in chunks(text))
+        freq = Counter(chunks(text))
+        words = [[i for a in aksharas(ch) for i in ([self.unit2id[a]] if a in self.unit2id else self._fallback(a))]
+                 for ch in freq]
+        freqs = list(freq.values())
+        # Pair counts are kept up to date: after a merge only the chunks holding that pair change.
+        counts, where = Counter(), defaultdict(set)
+        for w, seq in enumerate(words):
+            for p in zip(seq, seq[1:]):
+                counts[p] += freqs[w]
+                where[p].add(w)
 
         # vocab_size counts the real (non-byte) tokens; byte ids sit below them
         for new_id in range(N_BYTES + len(units), N_BYTES + vocab_size):
-            counts = pair_counts(seqs)
             if not counts:
                 break  # nothing left to merge
             # most frequent pair; ties broken by smallest pair -> reproducible
-            pair = min(counts, key=lambda p: (-counts[p], p))
-            if counts[pair] < 2:
+            top = max(counts.values())
+            pair = min(p for p, c in counts.items() if c == top)
+            if top < 2:
                 break  # merging a pair seen once teaches nothing
-            new_seqs = Counter()
-            for seq, f in seqs.items():
-                new_seqs[tuple(merge(list(seq), pair, new_id))] += f
-            seqs = new_seqs
+            for w in where.pop(pair):
+                old, new = words[w], merge(words[w], pair, new_id)
+                for p in zip(old, old[1:]):
+                    counts[p] -= freqs[w]
+                    if counts[p] <= 0:
+                        del counts[p]
+                for p in zip(new, new[1:]):
+                    counts[p] += freqs[w]
+                    where[p].add(w)
+                words[w] = new
             self.merges[pair] = new_id
             self.vocab[new_id] = self.vocab[pair[0]] + self.vocab[pair[1]]
             if verbose:
-                print(f"merge {new_id}: {self.vocab[new_id]!r} ({counts[pair]}x)")
+                print(f"merge {new_id}: {self.vocab[new_id]!r} ({top}x)")
         return self
 
     # --- encoding ---
