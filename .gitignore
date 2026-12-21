@@ -7,3 +7,4 @@ pairs.jsonl
 # training data and trained models made by src/model, not stored here
 src/model/data/
 runs/
+scans/

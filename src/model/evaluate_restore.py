@@ -2,9 +2,10 @@
 
 Run from the repo folder, after training:  .venv/bin/python src/model/evaluate_restore.py
 
-1. On the 5 Kankanamu validation pages, pick how eager each model should be to add old letters
+1. On the validation pages (3 books), pick how eager each model should be to add old letters
    (`bias`): the value with the most words fixed minus words wrongly changed.
-2. With that value fixed, score the test sets of src/restore/run.py once.
+2. With that value fixed, score the test sets of src/restore/run.py, and set D: 2 new books
+   (data/test2) that were fetched after the models were trained.
 Writes src/model/results.md and results.json.
 """
 import argparse
@@ -26,13 +27,23 @@ from train_restore import load_run
 BIASES = [b / 2 for b in range(-6, 7)]               # -3.0 to +3.0 in half steps
 
 
-def validation_pages():
-    """Kankanamu only: the other validation book (Vemana) has no ఁ left in its text."""
+def new_pages(folder):
+    """Pages of one folder listed in data/more_pages.json (see fetch_more_pages.py)."""
+    listed = json.load(open(os.path.join(ROOT, "data/more_pages.json"), encoding="utf-8"))
+    return [os.path.join(ROOT, folder, f"{e['book']}_p{e['page']}_gold.txt") for e in listed if e["folder"] == folder]
+
+
+def as_pages(files):
     pages = []
-    for g in sorted(glob.glob(os.path.join(ROOT, "data/validation/kan_*_gold.txt"))):
+    for g in sorted(files):
         gold = open(g, encoding="utf-8").read()
         pages.append((os.path.basename(g), modernise(gold), gold, None))
     return pages
+
+
+def validation_pages():
+    """Vemana is left out: that validation book has no ఁ left in its text."""
+    return as_pages(glob.glob(os.path.join(ROOT, "data/validation/kan_*_gold.txt")) + new_pages("data/validation"))
 
 
 def net(s):
@@ -77,17 +88,21 @@ def main():
 
     res = {"chosen": chosen, "validation": {n: evaluate(fn, val) for n, fn in systems.items()}, "test": {}}
     out = ["| pages | method | old letters put back | words wrongly changed | CER |", "|---|---|---|---|---|"]
-    sets = {"Validation (Kankanamu)": val, **test_sets()}
+    new = as_pages(new_pages("data/test2"))
+    tests = {**test_sets(), "D new books": new}
+    for book in sorted({p[0].split("_")[0] for p in new}):
+        tests[f"D, only {book}"] = [p for p in new if p[0].startswith(book)]
+    sets = {"Validation": val, **tests}
     for set_name, pages in sets.items():
         for name, fn in systems.items():
             s = dict(evaluate(fn, pages), cer=round(cer(fn, pages), 5), pages=len(pages))
-            if set_name in test_sets():
+            if set_name in tests:
                 res["test"][f"{set_name} | {name}"] = s
             out.append(f"| {set_name} | {name} | {s['fixed']}/{s['need']} = {s['recall']:.0%} | {s['wrong']} | {s['cer']:.2%} |")
     text = "\n".join(out)
     print("\n" + text)
     with open(os.path.join(a.out, "results.md"), "w", encoding="utf-8") as f:
-        f.write("Made by evaluate_restore.py. The number to beat is the simple word list on set A.\n"
+        f.write("Made by evaluate_restore.py. Set D is the fairest test: nothing was tuned on it.\n"
                 "In set C the CER compares with OCR output, not with checked text.\n\n" + text + "\n")
     with open(os.path.join(a.out, "results.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)

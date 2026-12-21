@@ -60,3 +60,16 @@ has the number of words with each old letter.
 - `vemana` is left out: a note in that book says its editor removed the letter ఱ on purpose.
 - `subhadra` and `vruksha` have almost no ఁ, so they may teach a model to leave it out.
 - Lines with any English letters were dropped. Verse lines can end in the middle of a word.
+
+## More check pages (fetched 2026-12-21)
+`fetch_more_pages.py` fetched 10 random validated pages from each of 4 books that are not used for
+training. It skips pages with fewer than 5 ఁ. `more_pages.json` lists every page with its licence.
+
+| Code | Book | Folder | Use |
+|---|---|---|---|
+| `kas9` | Kasi Majili Kathalu, part 9 | `validation` | tuning |
+| `atma` | Atma Charitramu | `validation` | tuning |
+| `maha` | Mahapurushula Jivitamulu | `test2` | final scores only |
+| `basa` | Basava Puranamu (Palkuriki Somanatha) | `test2` | final scores only |
+
+All four scans are marked public domain on Wikimedia Commons. The text has not been checked against the scans.

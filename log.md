@@ -266,3 +266,40 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Add more validation pages, and check the words counted as wrong against the scans.
+
+## 2026-12-21 (Day 5)
+
+**Did:**
+- Added `fetch_more_pages.py` and fetched 40 check pages from 4 new books: 20 for tuning, 20 as a second test set (`data/test2`).
+- Compared the models again. They were not retrained.
+- Looked at the scans for 35 of the 38 words that the single-letter version "wrongly changed" on the first test pages.
+
+**Result:**
+
+| Method, on the 20 new test pages | Old letters put back | Words wrongly changed | CER |
+|---|---|---|---|
+| Do nothing | 0/513 | 0 | 2.24% |
+| Simple word list | 42/513 (8%) | 23 | 2.15% |
+| Transformer, single letters | 169/513 (33%) | 102 | 1.79% |
+| Transformer, word pieces | 214/513 (42%) | 137 | 1.82% |
+
+- With 459 validation words instead of 45, the word-piece version is the one the validation pages pick.
+- On the scans, 6 of the 35 words were right and the gold text was wrong. One more was too blurred to read. The other 28 were real mistakes.
+
+**Example errors (gold → model, the scan agrees with the model):**
+- p.43 of Andhrula Charitramu: దశరథుడు → దశరథుఁడు, శ్రీరాముడు → శ్రీరాముఁడు, దెల్పబడి → దెల్పఁబడి
+- p.34 of Geetanjali: దల → దలఁ
+
+**Problems / risks:**
+- About 4 of every 10 changes the models make are wrong.
+- The scan check was a quick reading and needs a second look by a Telugu reader.
+- On CER the two versions are almost the same, so neither is a clear winner.
+
+**Learned:**
+- 45 validation words gave a shaky choice. 459 words give a steadier one.
+
+**My answer (in my words):** Why keep 20 new pages that nothing was tuned on?
+- (Not answered yet.)
+
+**Next:**
+- Get more old-spelling training text. The model saw only 4 books.

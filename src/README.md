@@ -75,12 +75,20 @@ It says nothing yet about new text.
 - 5% of the text is held out, in blocks of 50 lines, to decide when to stop. The tokenizer sees only
   the other 95%.
 - The model may only add ఁ or turn ర into ఱ (`restorer.py`). It cannot change, drop or add words.
-- How eager it is to add old letters is picked on the 5 Kankanamu validation pages, never on test pages.
+- How eager it is to add old letters is picked on 25 validation pages from 3 books, never on test pages.
 - The code should also run on an NVIDIA GPU with `pip install "mlx[cuda]"`. That has not been tried.
 
-First result on the 10 test pages (`results.md`): the single-letter version put back 57 of 158 old
-letters and wrongly changed 38 words. The simple method got 20 and 10. The word-piece version put back
-76 but wrongly changed 96, 28 of them on one page full of English loan words.
+Results (`results.md`). Set D is the fairest test: 20 pages from 2 books that were fetched after the
+models were trained, and nothing was tuned on them.
+
+| Method | Old letters put back (set D) | Words wrongly changed | CER |
+|---|---|---|---|
+| Do nothing | 0 of 513 | 0 | 2.24% |
+| Simple word list | 42 (8%) | 23 | 2.15% |
+| Transformer, single letters | 169 (33%) | 102 | 1.79% |
+| Transformer, word pieces | 214 (42%) | 137 | 1.82% |
+
+Both versions still make about 6 wrong changes for every 10 right ones, so the output needs a human check.
 
 ## Tests
 
