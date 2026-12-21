@@ -303,3 +303,25 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Get more old-spelling training text. The model saw only 4 books.
+
+### Added later on 2026-12-21: training again with 28 more books
+
+**Did:**
+- Added `fetch_more_corpus.py` and `clean_more_corpus.py`: 8,678 pages and 1.37 million words, about 20 times more than before. No page shares 6 words in a row with a check page.
+- Made the tokenizer training much faster. It gives exactly the same tokenizer as the old code on a test text.
+- Trained a slightly larger model on the new text (`src/model/restore_more.toml`).
+
+**Result (20 new test pages, word-piece version):**
+- 351 of 513 old letters put back (68%), 133 words wrongly changed, CER 1.04%.
+- The simple word list with the same extra books: 130 of 513 (25%), 38 wrong, CER 1.82%.
+
+**Problems / risks:**
+- Still fixes 0 of 14 words in Gemini's output.
+- One validation book (`kas9`) is part of the same story series as 4 training books, so validation scores are a bit too good. The test books are not.
+- A little under 3 of every 10 changes are still wrong.
+
+**Learned:**
+- More text helped much more than changing between word pieces and single letters.
+
+**My answer (in my words):** Why did the same kind of model get so much better?
+- (Not answered yet.)
