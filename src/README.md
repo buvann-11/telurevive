@@ -78,17 +78,25 @@ It says nothing yet about new text.
 - How eager it is to add old letters is picked on 25 validation pages from 3 books, never on test pages.
 - The code should also run on an NVIDIA GPU with `pip install "mlx[cuda]"`. That has not been tried.
 
-Results (`results.md`). Set D is the fairest test: 20 pages from 2 books that were fetched after the
-models were trained, and nothing was tuned on them.
+**With 28 more books.** Same steps with `restore_more.toml` (about 1.4 million words of training text):
+
+    python3 fetch_more_corpus.py && python3 clean_more_corpus.py      # needs internet, about 40 minutes
+    .venv/bin/python src/model/prepare.py --config src/model/restore_more.toml
+    .venv/bin/python src/model/train_restore.py --config src/model/restore_more.toml --tokenizer bpe --out runs/bpe_more
+
+Results (`results.md`) on set D, 20 pages from 2 books. No setting was tuned on these pages, but they
+have been scored more than once.
 
 | Method | Old letters put back (set D) | Words wrongly changed | CER |
 |---|---|---|---|
 | Do nothing | 0 of 513 | 0 | 2.24% |
-| Simple word list | 42 (8%) | 23 | 2.15% |
-| Transformer, single letters | 169 (33%) | 102 | 1.79% |
-| Transformer, word pieces | 214 (42%) | 137 | 1.82% |
+| Simple word list, all books | 130 (25%) | 38 | 1.82% |
+| Transformer, word pieces, first 4 books | 214 (42%) | 137 | 1.82% |
+| Transformer, single letters, more books | 342 (67%) | 136 | 1.14% |
+| Transformer, word pieces, more books | 351 (68%) | 133 | 1.04% |
 
-Both versions still make about 6 wrong changes for every 10 right ones, so the output needs a human check.
+A little under 3 of every 10 changes are still wrong, so the output needs a human check. On real
+Gemini output (3 pages, 14 words) no version fixes anything yet.
 
 ## Tests
 
