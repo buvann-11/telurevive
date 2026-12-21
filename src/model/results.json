@@ -135,6 +135,141 @@
     }
    }
   },
+  "transformer (bpe_more)": {
+   "bias": 0.0,
+   "validation": {
+    "-3.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 252,
+     "fixed": 198,
+     "correct_changes": 198,
+     "wrong": 54,
+     "recall": 0.431,
+     "precision": 0.786
+    },
+    "-2.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 279,
+     "fixed": 224,
+     "correct_changes": 224,
+     "wrong": 55,
+     "recall": 0.488,
+     "precision": 0.803
+    },
+    "-2.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 311,
+     "fixed": 254,
+     "correct_changes": 254,
+     "wrong": 57,
+     "recall": 0.553,
+     "precision": 0.817
+    },
+    "-1.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 350,
+     "fixed": 287,
+     "correct_changes": 287,
+     "wrong": 63,
+     "recall": 0.625,
+     "precision": 0.82
+    },
+    "-1.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 381,
+     "fixed": 311,
+     "correct_changes": 311,
+     "wrong": 70,
+     "recall": 0.678,
+     "precision": 0.816
+    },
+    "-0.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 413,
+     "fixed": 336,
+     "correct_changes": 336,
+     "wrong": 77,
+     "recall": 0.732,
+     "precision": 0.814
+    },
+    "0.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 433,
+     "fixed": 349,
+     "correct_changes": 349,
+     "wrong": 84,
+     "recall": 0.76,
+     "precision": 0.806
+    },
+    "0.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 443,
+     "fixed": 350,
+     "correct_changes": 350,
+     "wrong": 93,
+     "recall": 0.763,
+     "precision": 0.79
+    },
+    "1.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 463,
+     "fixed": 360,
+     "correct_changes": 360,
+     "wrong": 103,
+     "recall": 0.784,
+     "precision": 0.778
+    },
+    "1.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 482,
+     "fixed": 368,
+     "correct_changes": 368,
+     "wrong": 114,
+     "recall": 0.802,
+     "precision": 0.763
+    },
+    "2.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 506,
+     "fixed": 376,
+     "correct_changes": 376,
+     "wrong": 130,
+     "recall": 0.819,
+     "precision": 0.743
+    },
+    "2.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 527,
+     "fixed": 375,
+     "correct_changes": 375,
+     "wrong": 152,
+     "recall": 0.817,
+     "precision": 0.712
+    },
+    "3.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 548,
+     "fixed": 376,
+     "correct_changes": 376,
+     "wrong": 172,
+     "recall": 0.819,
+     "precision": 0.686
+    }
+   }
+  },
   "transformer (char)": {
    "bias": -0.5,
    "validation": {
@@ -269,6 +404,141 @@
      "precision": 0.378
     }
    }
+  },
+  "transformer (char_more)": {
+   "bias": 0.0,
+   "validation": {
+    "-3.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 65,
+     "fixed": 55,
+     "correct_changes": 55,
+     "wrong": 10,
+     "recall": 0.12,
+     "precision": 0.846
+    },
+    "-2.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 117,
+     "fixed": 101,
+     "correct_changes": 101,
+     "wrong": 16,
+     "recall": 0.22,
+     "precision": 0.863
+    },
+    "-2.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 185,
+     "fixed": 161,
+     "correct_changes": 161,
+     "wrong": 24,
+     "recall": 0.351,
+     "precision": 0.87
+    },
+    "-1.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 255,
+     "fixed": 221,
+     "correct_changes": 221,
+     "wrong": 34,
+     "recall": 0.481,
+     "precision": 0.867
+    },
+    "-1.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 318,
+     "fixed": 264,
+     "correct_changes": 264,
+     "wrong": 54,
+     "recall": 0.575,
+     "precision": 0.83
+    },
+    "-0.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 377,
+     "fixed": 305,
+     "correct_changes": 305,
+     "wrong": 72,
+     "recall": 0.664,
+     "precision": 0.809
+    },
+    "0.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 416,
+     "fixed": 332,
+     "correct_changes": 332,
+     "wrong": 84,
+     "recall": 0.723,
+     "precision": 0.798
+    },
+    "0.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 451,
+     "fixed": 347,
+     "correct_changes": 347,
+     "wrong": 104,
+     "recall": 0.756,
+     "precision": 0.769
+    },
+    "1.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 490,
+     "fixed": 359,
+     "correct_changes": 359,
+     "wrong": 131,
+     "recall": 0.782,
+     "precision": 0.733
+    },
+    "1.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 549,
+     "fixed": 372,
+     "correct_changes": 372,
+     "wrong": 177,
+     "recall": 0.81,
+     "precision": 0.678
+    },
+    "2.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 609,
+     "fixed": 381,
+     "correct_changes": 381,
+     "wrong": 228,
+     "recall": 0.83,
+     "precision": 0.626
+    },
+    "2.5": {
+     "words": 3796,
+     "need": 459,
+     "changed": 666,
+     "fixed": 385,
+     "correct_changes": 385,
+     "wrong": 281,
+     "recall": 0.839,
+     "precision": 0.578
+    },
+    "3.0": {
+     "words": 3796,
+     "need": 459,
+     "changed": 729,
+     "fixed": 389,
+     "correct_changes": 389,
+     "wrong": 340,
+     "recall": 0.847,
+     "precision": 0.534
+    }
+   }
   }
  },
  "validation": {
@@ -292,6 +562,16 @@
    "recall": 0.096,
    "precision": 0.557
   },
+  "simple word list, more books": {
+   "words": 3796,
+   "need": 459,
+   "changed": 198,
+   "fixed": 144,
+   "correct_changes": 144,
+   "wrong": 54,
+   "recall": 0.314,
+   "precision": 0.727
+  },
   "transformer (bpe)": {
    "words": 3796,
    "need": 459,
@@ -302,6 +582,16 @@
    "recall": 0.505,
    "precision": 0.657
   },
+  "transformer (bpe_more)": {
+   "words": 3796,
+   "need": 459,
+   "changed": 433,
+   "fixed": 349,
+   "correct_changes": 349,
+   "wrong": 84,
+   "recall": 0.76,
+   "precision": 0.806
+  },
   "transformer (char)": {
    "words": 3796,
    "need": 459,
@@ -311,6 +601,16 @@
    "wrong": 85,
    "recall": 0.357,
    "precision": 0.659
+  },
+  "transformer (char_more)": {
+   "words": 3796,
+   "need": 459,
+   "changed": 416,
+   "fixed": 332,
+   "correct_changes": 332,
+   "wrong": 84,
+   "recall": 0.723,
+   "precision": 0.798
   }
  },
  "test": {
@@ -338,6 +638,18 @@
    "cer": 0.02264,
    "pages": 10
   },
+  "A synthetic (rule-modernised gold) | simple word list, more books": {
+   "words": 1026,
+   "need": 158,
+   "changed": 62,
+   "fixed": 37,
+   "correct_changes": 37,
+   "wrong": 25,
+   "recall": 0.234,
+   "precision": 0.597,
+   "cer": 0.0214,
+   "pages": 10
+  },
   "A synthetic (rule-modernised gold) | transformer (bpe)": {
    "words": 1026,
    "need": 158,
@@ -350,6 +662,18 @@
    "cer": 0.02675,
    "pages": 10
   },
+  "A synthetic (rule-modernised gold) | transformer (bpe_more)": {
+   "words": 1026,
+   "need": 158,
+   "changed": 124,
+   "fixed": 77,
+   "correct_changes": 77,
+   "wrong": 47,
+   "recall": 0.487,
+   "precision": 0.621,
+   "cer": 0.01907,
+   "pages": 10
+  },
   "A synthetic (rule-modernised gold) | transformer (char)": {
    "words": 1026,
    "need": 158,
@@ -360,6 +684,18 @@
    "recall": 0.361,
    "precision": 0.6,
    "cer": 0.01907,
+   "pages": 10
+  },
+  "A synthetic (rule-modernised gold) | transformer (char_more)": {
+   "words": 1026,
+   "need": 158,
+   "changed": 133,
+   "fixed": 95,
+   "correct_changes": 95,
+   "wrong": 38,
+   "recall": 0.601,
+   "precision": 0.714,
+   "cer": 0.01358,
    "pages": 10
   },
   "B Gemini output | do nothing": {
@@ -386,6 +722,18 @@
    "cer": 0.13815,
    "pages": 3
   },
+  "B Gemini output | simple word list, more books": {
+   "words": 205,
+   "need": 14,
+   "changed": 10,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 10,
+   "recall": 0.0,
+   "precision": 0.0,
+   "cer": 0.14118,
+   "pages": 3
+  },
   "B Gemini output | transformer (bpe)": {
    "words": 205,
    "need": 14,
@@ -398,6 +746,18 @@
    "cer": 0.13853,
    "pages": 3
   },
+  "B Gemini output | transformer (bpe_more)": {
+   "words": 205,
+   "need": 14,
+   "changed": 4,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "cer": 0.13929,
+   "pages": 3
+  },
   "B Gemini output | transformer (char)": {
    "words": 205,
    "need": 14,
@@ -405,6 +765,18 @@
    "fixed": 0,
    "correct_changes": 0,
    "wrong": 5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "cer": 0.13929,
+   "pages": 3
+  },
+  "B Gemini output | transformer (char_more)": {
+   "words": 205,
+   "need": 14,
+   "changed": 4,
+   "fixed": 0,
+   "correct_changes": 0,
+   "wrong": 4,
    "recall": 0.0,
    "precision": 0.0,
    "cer": 0.13929,
@@ -434,6 +806,18 @@
    "cer": 0.06799,
    "pages": 9
   },
+  "C Wikisource-dropped gold | simple word list, more books": {
+   "words": 393,
+   "need": 29,
+   "changed": 15,
+   "fixed": 7,
+   "correct_changes": 7,
+   "wrong": 8,
+   "recall": 0.241,
+   "precision": 0.467,
+   "cer": 0.06719,
+   "pages": 9
+  },
   "C Wikisource-dropped gold | transformer (bpe)": {
    "words": 393,
    "need": 29,
@@ -446,6 +830,18 @@
    "cer": 0.06879,
    "pages": 9
   },
+  "C Wikisource-dropped gold | transformer (bpe_more)": {
+   "words": 393,
+   "need": 29,
+   "changed": 29,
+   "fixed": 16,
+   "correct_changes": 16,
+   "wrong": 13,
+   "recall": 0.552,
+   "precision": 0.552,
+   "cer": 0.0661,
+   "pages": 9
+  },
   "C Wikisource-dropped gold | transformer (char)": {
    "words": 393,
    "need": 29,
@@ -456,6 +852,18 @@
    "recall": 0.414,
    "precision": 0.462,
    "cer": 0.06739,
+   "pages": 9
+  },
+  "C Wikisource-dropped gold | transformer (char_more)": {
+   "words": 393,
+   "need": 29,
+   "changed": 21,
+   "fixed": 13,
+   "correct_changes": 13,
+   "wrong": 8,
+   "recall": 0.448,
+   "precision": 0.619,
+   "cer": 0.06639,
    "pages": 9
   },
   "D new books | do nothing": {
@@ -482,6 +890,18 @@
    "cer": 0.02148,
    "pages": 20
   },
+  "D new books | simple word list, more books": {
+   "words": 2765,
+   "need": 513,
+   "changed": 168,
+   "fixed": 130,
+   "correct_changes": 130,
+   "wrong": 38,
+   "recall": 0.253,
+   "precision": 0.774,
+   "cer": 0.0182,
+   "pages": 20
+  },
   "D new books | transformer (bpe)": {
    "words": 2765,
    "need": 513,
@@ -494,6 +914,18 @@
    "cer": 0.01816,
    "pages": 20
   },
+  "D new books | transformer (bpe_more)": {
+   "words": 2765,
+   "need": 513,
+   "changed": 484,
+   "fixed": 351,
+   "correct_changes": 351,
+   "wrong": 133,
+   "recall": 0.684,
+   "precision": 0.725,
+   "cer": 0.01043,
+   "pages": 20
+  },
   "D new books | transformer (char)": {
    "words": 2765,
    "need": 513,
@@ -504,6 +936,18 @@
    "recall": 0.329,
    "precision": 0.624,
    "cer": 0.01785,
+   "pages": 20
+  },
+  "D new books | transformer (char_more)": {
+   "words": 2765,
+   "need": 513,
+   "changed": 478,
+   "fixed": 342,
+   "correct_changes": 342,
+   "wrong": 136,
+   "recall": 0.667,
+   "precision": 0.715,
+   "cer": 0.01143,
    "pages": 20
   },
   "D, only basa | do nothing": {
@@ -530,6 +974,18 @@
    "cer": 0.02801,
    "pages": 10
   },
+  "D, only basa | simple word list, more books": {
+   "words": 1441,
+   "need": 324,
+   "changed": 86,
+   "fixed": 70,
+   "correct_changes": 70,
+   "wrong": 16,
+   "recall": 0.216,
+   "precision": 0.814,
+   "cer": 0.02416,
+   "pages": 10
+  },
   "D, only basa | transformer (bpe)": {
    "words": 1441,
    "need": 324,
@@ -542,6 +998,18 @@
    "cer": 0.02265,
    "pages": 10
   },
+  "D, only basa | transformer (bpe_more)": {
+   "words": 1441,
+   "need": 324,
+   "changed": 273,
+   "fixed": 203,
+   "correct_changes": 203,
+   "wrong": 70,
+   "recall": 0.627,
+   "precision": 0.744,
+   "cer": 0.01299,
+   "pages": 10
+  },
   "D, only basa | transformer (char)": {
    "words": 1441,
    "need": 324,
@@ -552,6 +1020,18 @@
    "recall": 0.29,
    "precision": 0.639,
    "cer": 0.02273,
+   "pages": 10
+  },
+  "D, only basa | transformer (char_more)": {
+   "words": 1441,
+   "need": 324,
+   "changed": 286,
+   "fixed": 211,
+   "correct_changes": 211,
+   "wrong": 75,
+   "recall": 0.651,
+   "precision": 0.738,
+   "cer": 0.01359,
    "pages": 10
   },
   "D, only maha | do nothing": {
@@ -578,6 +1058,18 @@
    "cer": 0.01463,
    "pages": 10
   },
+  "D, only maha | simple word list, more books": {
+   "words": 1324,
+   "need": 189,
+   "changed": 82,
+   "fixed": 60,
+   "correct_changes": 60,
+   "wrong": 22,
+   "recall": 0.317,
+   "precision": 0.732,
+   "cer": 0.01195,
+   "pages": 10
+  },
   "D, only maha | transformer (bpe)": {
    "words": 1324,
    "need": 189,
@@ -590,6 +1082,18 @@
    "cer": 0.01345,
    "pages": 10
   },
+  "D, only maha | transformer (bpe_more)": {
+   "words": 1324,
+   "need": 189,
+   "changed": 211,
+   "fixed": 148,
+   "correct_changes": 148,
+   "wrong": 63,
+   "recall": 0.783,
+   "precision": 0.701,
+   "cer": 0.00775,
+   "pages": 10
+  },
   "D, only maha | transformer (char)": {
    "words": 1324,
    "need": 189,
@@ -600,6 +1104,18 @@
    "recall": 0.397,
    "precision": 0.605,
    "cer": 0.01274,
+   "pages": 10
+  },
+  "D, only maha | transformer (char_more)": {
+   "words": 1324,
+   "need": 189,
+   "changed": 192,
+   "fixed": 131,
+   "correct_changes": 131,
+   "wrong": 61,
+   "recall": 0.693,
+   "precision": 0.682,
+   "cer": 0.00918,
    "pages": 10
   }
  }

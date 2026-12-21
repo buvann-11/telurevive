@@ -325,3 +325,15 @@ Totals come from the Wikisource gold text.
 
 **My answer (in my words):** Why did the same kind of model get so much better?
 - (Not answered yet.)
+
+**Result, all versions (20 new test pages, added when the last training ended; `_more` = with the 28 extra books):**
+
+| Method | Old letters put back | Words wrongly changed | CER |
+|---|---|---|---|
+| do nothing | 0/513 | 0 | 2.24% |
+| simple word list | 42/513 | 23 | 2.15% |
+| simple word list, more books | 130/513 | 38 | 1.82% |
+| transformer (bpe) | 214/513 | 137 | 1.82% |
+| transformer (bpe_more) | 351/513 | 133 | 1.04% |
+| transformer (char) | 169/513 | 102 | 1.79% |
+| transformer (char_more) | 342/513 | 136 | 1.14% |
