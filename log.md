@@ -370,3 +370,11 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Check the test pages against the scans, then start writing up.
+
+**Scan check of set D (same day):**
+- Checked on the printed scans the 80 places where today's model added a ఁ or ఱ that Wikisource does not have (`data/test2/scan_check.tsv`).
+- Wikisource was right on 70, the model on 1 (కారణముగఁ, page 289 of maha); 3 unsure (mark too small on the scan), 6 not checked.
+- In 10 of the 70, the book prints ం and the model turned it into ఁ (యేడ్వంగ, రామనాథుండు). This is a cost of the new ం rule.
+- The 1 correction is kept apart in `data/test2/corrections.tsv`; the Wikisource text is unchanged.
+- Score on set D: before the correction 317 of 513 fixed, 108 wrong; after it 318 of 514, 107 wrong.
+- Only the model's own changes were checked, which favours the model. Missed letters were not checked.

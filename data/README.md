@@ -73,3 +73,5 @@ training. It skips pages with fewer than 5 ఁ. `more_pages.json` lists every pa
 | `basa` | Basava Puranamu (Palkuriki Somanatha) | `test2` | final scores only |
 
 All four scans are marked public domain on Wikimedia Commons. The text has not been checked against the scans.
+
+`test2/scan_check.tsv`: words of set D checked by eye on the printed scans (2026-12-22). `test2/corrections.tsv`: places where the scan shows Wikisource is wrong; the Wikisource text itself is not changed.
