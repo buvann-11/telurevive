@@ -95,6 +95,11 @@ have been scored more than once.
 | Transformer, single letters, more books | 342 (67%) | 136 | 1.14% |
 | Transformer, word pieces, more books | 351 (68%) | 133 | 1.04% |
 
+**Gemini's ం.** Gemini often writes ఁ as ం (నొకఁడు → నొకండు). `restore_anu.toml` trains on from the
+word-piece model with such pairs, and lets the model turn ం into ఁ. Result: 7 of the 14 Gemini words
+fixed (before: 0), and 333 of 513 on set D with every ఁ written as ం (before: 48). On normal set D it
+puts back 317 (before: 351) with 108 wrong changes (before: 133).
+
 A little under 3 of every 10 changes are still wrong, so the output needs a human check. On real
 Gemini output (3 pages, 14 words) no version fixes anything yet.
 

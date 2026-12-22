@@ -337,3 +337,36 @@ Totals come from the Wikisource gold text.
 | transformer (bpe_more) | 351/513 | 133 | 1.04% |
 | transformer (char) | 169/513 | 102 | 1.79% |
 | transformer (char_more) | 342/513 | 136 | 1.14% |
+
+## 2026-12-22 (Day 6)
+
+**Did:**
+- Looked at the 14 Gemini words the models never fixed. In 8 of them Gemini wrote ం where the book prints ఁ (నొకఁడు → నొకండు), and the model was not allowed to change ం.
+- Let the model turn ం into ఁ, and made new practice pairs where each ఁ is written as ం half of the time (`src/model/restore_anu.toml`).
+- Trained on from the best word-piece model for 2 rounds (27 minutes).
+
+**Result:**
+
+| Method | Gemini's output (14 words) | New test pages (513) | Same pages, ఁ written as ం (513) |
+|---|---|---|---|
+| Simple word list, all books | 0 fixed, 10 wrong | 130 fixed, 38 wrong | 25 fixed, 31 wrong |
+| Word pieces, yesterday | 0 fixed, 4 wrong | 351 fixed, 133 wrong | 48 fixed, 109 wrong |
+| Word pieces, today | 7 fixed, 4 wrong | 317 fixed, 108 wrong | 333 fixed, 113 wrong |
+
+**Example errors (Gemini → today's model):**
+- Fixed: నొకండు → నొకఁడు, యుండంగ → యుండఁగ
+- Not fixable this way: Gemini wrote కేతుధ్వజం for ఱేనిధ్వజం (a different word).
+
+**Problems / risks:**
+- On the normal test pages it now puts back fewer letters (317 against 351), but it also makes fewer wrong changes.
+- The Gemini test is still only 3 pages and 14 words.
+- The setting that decides how eager the model is was picked on validation pages where ఁ was dropped, not written as ం.
+
+**Learned:**
+- Looking at the missed words showed the real cause in a few minutes. It was not a lack of training.
+
+**My answer (in my words):** Why could the model not fix నొకండు before today?
+- (Not answered yet.)
+
+**Next:**
+- Check the test pages against the scans, then start writing up.
