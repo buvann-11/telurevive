@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--config", default=os.path.join(HERE, "restore.toml"))
     ap.add_argument("--tokenizer", choices=list(VOCABS), default="bpe")
     ap.add_argument("--out", help="folder for the result (default runs/<tokenizer>)")
+    ap.add_argument("--start-from", help="run folder whose trained model to continue from")
     ap.add_argument("--max-steps", type=int, default=0, help="stop early, for a quick test")
     a = ap.parse_args()
     cfg = tomllib.load(open(a.config, "rb"))
@@ -111,6 +112,9 @@ def main():
     held_rows = encode_pairs(held_pairs, vocab, cfg["model"]["max_len"])
 
     model = build_model(cfg, vocab)
+    if a.start_from:
+        model.load_weights(os.path.join(a.start_from, "best.safetensors"))
+        print(f"continuing from {a.start_from}")
     mx.eval(model.parameters())
     params = sum(v.size for _, v in tree_flatten(model.trainable_parameters()))
     per_epoch = -(-len(train_rows) // t["batch_size"])

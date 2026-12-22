@@ -78,14 +78,15 @@ def main():
     for run in runs:
         name = f"transformer ({os.path.basename(os.path.normpath(run))})"
         model, vocab, cfg = load_run(run)
+        anu = cfg["data"].get("anusvara", 0) > 0          # trained to turn ం back into ఁ
         tried = {}
         for bias in BIASES:
-            tried[bias] = evaluate(ModelRestorer(model, vocab, cfg["data"]["max_chars"], bias).restore, val)
+            tried[bias] = evaluate(ModelRestorer(model, vocab, cfg["data"]["max_chars"], bias, anusvara=anu).restore, val)
             print(f"{name} validation, bias {bias:+}: fixed {tried[bias]['fixed']}/{tried[bias]['need']}, "
                   f"wrong {tried[bias]['wrong']}", flush=True)
         best = max(BIASES, key=lambda b: (net(tried[b]), -abs(b)))
         chosen[name] = {"bias": best, "validation": {str(b): s for b, s in tried.items()}}
-        systems[name] = ModelRestorer(model, vocab, cfg["data"]["max_chars"], best).restore
+        systems[name] = ModelRestorer(model, vocab, cfg["data"]["max_chars"], best, anusvara=anu).restore
 
     if a.validation_only:
         return
@@ -93,7 +94,8 @@ def main():
     res = {"chosen": chosen, "validation": {n: evaluate(fn, val) for n, fn in systems.items()}, "test": {}}
     out = ["| pages | method | old letters put back | words wrongly changed | CER |", "|---|---|---|---|---|"]
     new = as_pages(new_pages("data/test2"))
-    tests = {**test_sets(), "D new books": new}
+    tests = {**test_sets(), "D new books": new,
+             "E new books, ఁ written as ం": [(n, modernise(ref.replace("ఁ", "ం")), ref, ok) for n, _, ref, ok in new]}
     for book in sorted({p[0].split("_")[0] for p in new}):
         tests[f"D, only {book}"] = [p for p in new if p[0].startswith(book)]
     sets = {"Validation": val, **tests}

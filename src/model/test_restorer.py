@@ -56,3 +56,16 @@ def test_split_has_no_overlap():
     train, held = split_blocks(pairs, 50, 0.2, 42)
     a, b = ({t for blk in x for t in blk} for x in (train, held))
     assert len(held) == 2 and not a & b and len(a | b) == 500
+
+
+@pytest.mark.parametrize("v", vocabs(), ids=["char", "bpe"])
+def test_anusvara_may_become_arasunna_only(v):
+    """With anusvara=True, ం may turn into ఁ, but nothing else may change."""
+    from restorer import same_letters
+    mx.random.seed(0)
+    m = Seq2SeqTransformer(len(v), d_model=32, n_heads=4, n_layers=1, d_ff=64)
+    m.eval()
+    text = "వాండు ఇంటికిం బోయెను మరల"
+    out = ModelRestorer(m, v, max_chars=20, bias=50.0, anusvara=True).restore(text)
+    assert same_letters(out, text) and "ఁ" in out
+    assert out.replace("ఁ", "ం").replace("ఱ", "ర").replace("ంం", "ం").count(" ") == text.count(" ")

@@ -51,8 +51,15 @@ def split_blocks(pairs, block_lines, held_out, seed):
     return [blocks[k] for k in sorted(keys[n:])], [blocks[k] for k in sorted(keys[:n])]
 
 
-def to_pairs(texts):
-    return [{"src": modernise(t), "tgt": t} for t in texts]
+def to_pairs(texts, anusvara=0.0, seed=42):
+    """src = the text without old letters. With anusvara > 0, each ఁ becomes ం with that chance
+    instead of being dropped, as Gemini and many editors do (నొకఁడు -> నొకండు)."""
+    pairs = []
+    for t in texts:
+        rng = random.Random(f"{seed}|{t}")
+        src = "".join("ం" if c == "ఁ" and rng.random() < anusvara else c for c in t)
+        pairs.append({"src": modernise(src), "tgt": t})
+    return pairs
 
 
 def main():
@@ -80,10 +87,14 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     for name, texts in (("train", train), ("held_out", held)):
         with open(os.path.join(DATA, f"{name}.jsonl"), "w", encoding="utf-8") as f:
-            for p in to_pairs(texts):
+            for p in to_pairs(texts, d.get("anusvara", 0.0), cfg["seed"]):
                 f.write(json.dumps(p, ensure_ascii=False) + "\n")
         print(f"{name}: {len(texts)} pieces, {sum(t.count('ఁ') for t in texts)} ఁ, {sum(t.count('ఱ') for t in texts)} ఱ")
 
+    if "reuse_bpe" in cfg["bpe"]:                  # keep the tokenizer of an earlier model, to train on from it
+        import shutil
+        shutil.copy(os.path.join(HERE, cfg["bpe"]["reuse_bpe"]), os.path.join(DATA, "bpe.json"))
+        return
     lines = [line for b in train_blocks for line in b]
     text = "\n".join(lines + [modernise(line) for line in lines])
     tok = TeluguBPE().train(text, cfg["bpe"]["vocab"], min_count=cfg["bpe"].get("min_count", 1))
