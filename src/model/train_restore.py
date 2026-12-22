@@ -90,11 +90,14 @@ def main():
     ap.add_argument("--tokenizer", choices=list(VOCABS), default="bpe")
     ap.add_argument("--out", help="folder for the result (default runs/<tokenizer>)")
     ap.add_argument("--start-from", help="run folder whose trained model to continue from")
+    ap.add_argument("--seed", type=int, help="training seed (order and dropout); default from the config")
     ap.add_argument("--max-steps", type=int, default=0, help="stop early, for a quick test")
     a = ap.parse_args()
     cfg = tomllib.load(open(a.config, "rb"))
     cfg["tokenizer"] = a.tokenizer
     t = cfg["train"]
+    if a.seed is not None:
+        cfg["seed"] = a.seed
     set_seed(cfg["seed"])
     rng = random.Random(cfg["seed"])
     out = a.out or os.path.join(ROOT, "runs", a.tokenizer)
@@ -102,7 +105,9 @@ def main():
 
     DATA = data_folder(cfg)
     train_pairs, held_pairs = read_pairs(DATA, "train"), read_pairs(DATA, "held_out")
-    if a.tokenizer == "bpe":
+    if a.start_from:                           # the continued model needs its own vocabulary
+        vocab = VOCABS[a.tokenizer].load(os.path.join(a.start_from, "vocab.json"))
+    elif a.tokenizer == "bpe":
         vocab = BPEVocab.load(os.path.join(DATA, "bpe.json"))
     else:
         vocab = CharVocab([s for p in train_pairs for s in (p["src"], p["tgt"])])
