@@ -378,3 +378,17 @@ Totals come from the Wikisource gold text.
 - The 1 correction is kept apart in `data/test2/corrections.tsv`; the Wikisource text is unchanged.
 - Score on set D: before the correction 317 of 513 fixed, 108 wrong; after it 318 of 514, 107 wrong.
 - Only the model's own changes were checked, which favours the model. Missed letters were not checked.
+
+**Training for later (same day, all done by 3:33 PM):**
+- Gave the single-letter model the same ం rule and practice pairs (58 minutes, `runs/char_anu`).
+- Repeated the word-piece round with training seed 7 instead of 42, to see how much the score moves by chance (`runs/bpe_anu_seed7`).
+- Full tables in `src/model/results_extra/`. Set D scores below are before the scan correction.
+
+| Model | Gemini (14) | Set D (513) | Set D, ఁ written as ం (513) |
+|---|---|---|---|
+| Word pieces, seed 42 | 7 fixed, 4 wrong | 317 fixed, 108 wrong | 333 fixed, 113 wrong |
+| Word pieces, seed 7 | 6 fixed, 4 wrong | 320 fixed, 107 wrong | 330 fixed, 126 wrong |
+| Single letters | 6 fixed, 8 wrong | 319 fixed, 114 wrong | 387 fixed, 117 wrong |
+
+- The two seeds differ by about 3 letters on set D, so differences that small mean nothing.
+- Single letters are best when ఁ is written as ం, but make twice as many wrong changes on Gemini's 14 words.
