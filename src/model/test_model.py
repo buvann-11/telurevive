@@ -61,3 +61,32 @@ def test_vocab_round_trip():
     ids = v.encode("మనాఁటి", add_bos=True, add_eos=True)
     assert ids[0] == v.bos_id and ids[-1] == v.eos_id
     assert v.decode(ids[1:]) == "మనాఁటి"
+
+
+def test_copy_step_gives_probabilities():
+    """With the copy step, each output row is a proper probability table (sums to 1)."""
+    mx.random.seed(0)
+    m = Seq2SeqTransformer(20, d_model=32, n_heads=4, n_layers=1, d_ff=64, copy=True)
+    src = mx.array([[3, 4, 5, 0], [6, 7, 0, 0]])
+    tgt = mx.array([[1, 3, 4], [1, 6, 0]])
+    p = mx.exp(m(src, tgt)).sum(axis=-1)
+    assert mx.allclose(p, mx.ones_like(p), atol=1e-4)
+
+
+def test_copy_step_can_learn_to_copy():
+    """A tiny copy model learns to repeat its input quickly."""
+    import mlx.nn as nn
+    import mlx.optimizers as optim
+    mx.random.seed(0)
+    m = Seq2SeqTransformer(12, d_model=32, n_heads=4, n_layers=1, d_ff=64, copy=True)
+    src = mx.array([[3, 4, 5, 6], [7, 8, 9, 10]])
+    tin, tout = mx.array([[1, 3, 4, 5, 6], [1, 7, 8, 9, 10]]), mx.array([[3, 4, 5, 6, 2], [7, 8, 9, 10, 2]])
+    def loss(model):
+        return nn.losses.cross_entropy(model(src, tin), tout).mean()
+    opt = optim.Adam(1e-2)
+    step = nn.value_and_grad(m, loss)
+    for _ in range(150):
+        l, g = step(m)
+        opt.update(m, g)
+        mx.eval(m.parameters(), opt.state)
+    assert l.item() < 0.1

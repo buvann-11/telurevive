@@ -69,3 +69,15 @@ def test_anusvara_may_become_arasunna_only(v):
     out = ModelRestorer(m, v, max_chars=20, bias=50.0, anusvara=True).restore(text)
     assert same_letters(out, text) and "ఁ" in out
     assert out.replace("ఁ", "ం").replace("ఱ", "ర").replace("ంం", "ం").count(" ") == text.count(" ")
+
+
+@pytest.mark.parametrize("v", vocabs(), ids=["char", "bpe"])
+def test_copy_model_only_changes_old_letters(v):
+    """Guarded decoding works the same with the copy step switched on."""
+    from restorer import same_letters
+    mx.random.seed(0)
+    m = Seq2SeqTransformer(len(v), d_model=32, n_heads=4, n_layers=1, d_ff=64, copy=True)
+    m.eval()
+    text = "వాండు ఇంటికి బోయెను మరల"
+    out = ModelRestorer(m, v, max_chars=20, anusvara=True).restore(text)
+    assert same_letters(out, text)

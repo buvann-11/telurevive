@@ -1,0 +1,37 @@
+# From scratch: the restore_more.toml model with ం practice pairs from the start (copy step: copy).
+seed = 42
+
+[data]
+folders = ["data/corpus_clean", "data/corpus_more_clean"]
+prepared = "data_anu"
+anusvara = 0.5          # each ఁ becomes ం (not dropped) in half of the cases, as Gemini does
+# These books have almost no ఁ, so they would teach the model to leave it out.
+skip_books = ["subhadra", "vruksha"]
+max_chars = 100
+block_lines = 50
+held_out = 0.02
+
+[bpe]
+reuse_bpe = "data_more/bpe.json"   # same tokenizer as the other word-piece models
+vocab = 6000
+min_count = 5           # rarer syllables are split up instead of getting their own token
+
+[model]
+d_model = 256
+n_heads = 8
+n_layers = 3
+d_ff = 1024
+dropout = 0.1
+max_len = 512
+shared = true
+copy = true             # copy step: may take a token straight from the input
+
+[train]
+epochs = 6
+patience = 2
+batch_size = 64
+lr = 0.0005
+warmup_steps = 1000
+weight_decay = 0.01
+clip_norm = 1.0
+log_every = 500

@@ -94,7 +94,7 @@ class ModelRestorer:
         pos, out, done, queue = [0] * n, [""] * n, [False] * n, [[] for _ in range(n)]
         ys = [[v.bos_id] for _ in srcs]
         while not all(done):
-            logits = np.array(self.model.decode(mx.array(ys, dtype=mx.int32), memory, src_mask)[:, -1, :])
+            logits = np.array(self.model.decode(mx.array(ys, dtype=mx.int32), memory, src_mask, src)[:, -1, :])
             for r in range(n):
                 if done[r]:
                     ys[r].append(v.pad_id)

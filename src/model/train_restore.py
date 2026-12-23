@@ -34,7 +34,7 @@ def build_model(cfg, vocab):
     m = cfg["model"]
     return Seq2SeqTransformer(len(vocab), m["d_model"], m["n_heads"], m["n_layers"], m["d_ff"],
                               m["dropout"], max_len=m["max_len"], pad_id=vocab.pad_id,
-                              shared=m["shared"])
+                              shared=m["shared"], copy=m.get("copy", False))
 
 
 def load_run(run_dir):

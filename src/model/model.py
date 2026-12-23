@@ -111,9 +111,14 @@ class DecoderLayer(nn.Module):
 
 class Seq2SeqTransformer(nn.Module):
     def __init__(self, vocab_size, d_model=128, n_heads=4, n_layers=2, d_ff=512,
-                 dropout=0.0, max_len=1024, pad_id=0, shared=False):
+                 dropout=0.0, max_len=1024, pad_id=0, shared=False, copy=False):
         super().__init__()
         self.pad_id = pad_id
+        self.copy = copy            # True: a copy step may take a token straight from the input
+        if copy:
+            self.copy_q = nn.Linear(d_model, d_model)
+            self.copy_k = nn.Linear(d_model, d_model)
+            self.copy_gate = nn.Linear(d_model, 1)
         self.d_model = d_model
         self.src_emb = nn.Embedding(vocab_size, d_model)
         self.shared = shared        # True: input, output and prediction use one letter table
@@ -137,25 +142,36 @@ class Seq2SeqTransformer(nn.Module):
             x = layer(x, src_mask)
         return self.enc_ln(x), src_mask
 
-    def decode(self, tgt_in, memory, src_mask):
+    def decode(self, tgt_in, memory, src_mask, src=None):
         T = tgt_in.shape[1]
         tgt_mask = causal_mask(T)[None, None] + padding_mask(tgt_in, self.pad_id)
         y = self.embed(self.src_emb if self.shared else self.tgt_emb, tgt_in)
         for layer in self.dec:
             y = layer(y, memory, tgt_mask, src_mask)
         y = self.dec_ln(y)
-        return self.src_emb.as_linear(y) if self.shared else self.out(y)   # (B, T, vocab) logits
+        logits = self.src_emb.as_linear(y) if self.shared else self.out(y)  # (B, T, vocab)
+        if not self.copy:
+            return logits
+        # Copy step (pointer-generator, See et al. 2017): mix "write a token" with "copy an
+        # input token". g is the chance of writing; the copy chances come from one attention
+        # over the input. Returns log-probabilities, which work wherever logits are used.
+        g = mx.sigmoid(self.copy_gate(y))                                  # (B, T, 1)
+        scores = (self.copy_q(y) @ self.copy_k(memory).transpose(0, 2, 1)) / math.sqrt(self.d_model)
+        attn = mx.softmax(scores + src_mask[:, 0], axis=-1)                # (B, T, S)
+        onehot = (src[:, :, None] == mx.arange(logits.shape[-1])).astype(attn.dtype)   # (B, S, V)
+        p = g * mx.softmax(logits, axis=-1) + (1 - g) * (attn @ onehot)
+        return mx.log(p + 1e-9)
 
     def __call__(self, src, tgt_in):
         memory, src_mask = self.encode(src)
-        return self.decode(tgt_in, memory, src_mask)
+        return self.decode(tgt_in, memory, src_mask, src)
 
     def greedy_decode(self, src, bos_id, eos_id, max_new=200):
         """Generate one token at a time, always taking the most likely next token."""
         memory, src_mask = self.encode(src)
         ys = mx.full((src.shape[0], 1), bos_id, dtype=mx.int32)
         for _ in range(max_new):
-            logits = self.decode(ys, memory, src_mask)[:, -1, :]
+            logits = self.decode(ys, memory, src_mask, src)[:, -1, :]
             nxt = mx.argmax(logits, axis=-1).astype(mx.int32)[:, None]
             ys = mx.concatenate([ys, nxt], axis=1)
             if bool(mx.all(nxt[:, 0] == eos_id)):
