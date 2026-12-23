@@ -5,7 +5,7 @@ Run from the repo folder, after training:  .venv/bin/python src/model/evaluate_r
 1. On the validation pages (3 books), pick how eager each model should be to add old letters
    (`bias`): the value with the most words fixed minus words wrongly changed.
 2. With that value fixed, score the test sets of src/restore/run.py, and set D: 2 new books
-   (data/test2) that were fetched after the models were trained.
+   (data/test2) that are never used for training or for picking `bias`.
 Writes src/model/results.md and results.json.
 """
 import argparse
@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path[:0] = [os.path.join(ROOT, "src", "restore"), ROOT]
+sys.path[:0] = [os.path.join(ROOT, "src", "restore"), os.path.join(ROOT, "tools")]
 from restore import Restorer, modernise
 from run import evaluate, test_sets, train_lines
 from score import clean, edit_distance
@@ -28,7 +28,7 @@ BIASES = [b / 2 for b in range(-6, 7)]               # -3.0 to +3.0 in half step
 
 
 def new_pages(folder):
-    """Pages of one folder listed in data/more_pages.json (see fetch_more_pages.py)."""
+    """Pages of one folder listed in data/more_pages.json (see data_prep/fetch_more_pages.py)."""
     listed = json.load(open(os.path.join(ROOT, "data/more_pages.json"), encoding="utf-8"))
     return [os.path.join(ROOT, folder, f"{e['book']}_p{e['page']}_gold.txt") for e in listed if e["folder"] == folder]
 

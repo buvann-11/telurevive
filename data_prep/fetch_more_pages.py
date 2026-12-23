@@ -1,6 +1,6 @@
 """Fetch more check pages from 4 books that are not used for training or for the first test.
 
-Run:  python3 fetch_more_pages.py
+Run:  python3 data_prep/fetch_more_pages.py
 Two books are for tuning (data/validation) and two are a second, untouched test set (data/test2).
 The books were divided before any score was seen. From each book it takes 10 random pages that
 Wikisource marks as validated (level 4) and whose text still has the old letter arasunna.

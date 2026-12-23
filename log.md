@@ -392,3 +392,29 @@ Totals come from the Wikisource gold text.
 
 - The two seeds differ by about 3 letters on set D, so differences that small mean nothing.
 - Single letters are best when ఁ is written as ం, but make twice as many wrong changes on Gemini's 14 words.
+
+## 2026-12-23 (Day 7)
+
+**Did:**
+- Added a main `README.md` and `requirements.txt`.
+- Moved the fetching and cleaning scripts to `data_prep/` and `score.py` to `tools/`. Older entries here use the old places.
+- Corrected a line in `src/README.md` that still said no version fixes Gemini's output. The newest one fixes 7 of 14 words.
+
+**Result:**
+- No score changed. All 51 tests pass, `score.py` gives the same table, and two trained models give the same set D scores as before (351 and 317 of 513).
+
+**Example errors:**
+- None today. No new training or scoring.
+
+**Problems / risks:**
+- The repo still has no licence file.
+
+**Learned:**
+- (Not written yet.)
+
+**My answer (in my words):** In `edit_distance`, what do the three choices inside `min` mean?
+- (Not answered yet.)
+
+**Next:**
+- Rewrite the README introduction and `edit_distance` in my own words.
+- Look at the 3 unclear words on the scans.

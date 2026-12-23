@@ -1,7 +1,7 @@
 """Train the seq2seq transformer on (modernised -> original) pairs.
 
-Week-5 goal: overfit 100 pairs to near-zero loss. If a model cannot memorise 100 examples,
-something in the model or the loop is broken, so this is the first sanity check.
+First check: overfit 100 pairs to near-zero loss. If a model cannot memorise 100 examples,
+something in the model or the loop is broken, so this comes before any real training.
 
 Usage: python3 src/model/train.py
 """

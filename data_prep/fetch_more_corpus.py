@@ -1,6 +1,6 @@
 """Fetch more old-spelling training text from Telugu Wikisource (text only).
 
-Run:  python3 fetch_more_corpus.py
+Run:  python3 data_prep/fetch_more_corpus.py
 Takes proofread (level 3) and validated (level 4) pages of the books below. A page is kept only if
 its text still has the arasunna at a normal rate, because some typists dropped it.
 Finished books are skipped, so it is safe to run again.

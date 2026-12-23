@@ -24,7 +24,7 @@ def read(p):
 
 def train_lines():
     files = sorted(glob.glob(os.path.join(ROOT, "data/corpus_clean/*.txt")))
-    assert files, "run clean_corpus.py first"
+    assert files, "run data_prep/clean_corpus.py first"
     assert not any(os.path.basename(f).startswith(TEST_PREFIXES) for f in files), "test book in training"
     return [line for f in files for line in read(f).splitlines()]
 

@@ -1,6 +1,6 @@
 """Fetch old-spelling training text from Telugu Wikisource (text only).
 
-Run:  python3 fetch_corpus.py
+Run:  python3 data_prep/fetch_corpus.py
 It takes the validated (level 4) pages of the training books below and keeps
 only pages that contain RRA or the arasunna. The test books and the validation
 books are never fetched. It stops before 5 MB has been downloaded in total.

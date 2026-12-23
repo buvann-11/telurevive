@@ -1,6 +1,6 @@
 """Clean the training text: remove leftover wiki markup, English and page furniture.
 
-Run:  python3 clean_corpus.py      (no internet needed)
+Run:  python3 data_prep/clean_corpus.py      (no internet needed)
 Reads data/corpus/*.txt and writes data/corpus_clean/*.txt plus counts.json.
 """
 

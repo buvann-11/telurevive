@@ -28,7 +28,7 @@ For tuning, never for final results. Do not train on these two books.
 | `kan` | Kankanamu (Bhogaraju Narayanamurthy) | 1930 | 14, 18, 20, 28, 33 |
 | `vem` | Sri Vemanayogi Jivitamu (Panchagnula Adinarayana Sastri) | 1917 | 6, 12, 19, 30, 35 |
 
-`fetch_validation.py` fetched these. `*_wikitext.txt` is the original and `*_gold.txt` has the markup removed.
+`data_prep/fetch_validation.py` fetched these. `*_wikitext.txt` is the original and `*_gold.txt` has the markup removed.
 
 ## Known problem
 The gold text is copied from Wikisource and has not been checked against the scans.
@@ -43,7 +43,7 @@ Some pages dropped printed letters, mainly the arasunna (U+0C01).
   and harsha-desaraju's Telugu OCR (https://huggingface.co/harsha-desaraju/telugu-ocr-model).
 
 ## corpus: training text
-Validated pages from 7 other books (1901 to 1950), fetched by `fetch_corpus.py`. Only pages that contain
+Validated pages from 7 other books (1901 to 1950), fetched by `data_prep/fetch_corpus.py`. Only pages that contain
 ఱ or ఁ are kept. `manifest.json` gives the book, page, year, licence and first line of every page.
 No test or validation book is in it, and none of the 7 file names is in harsha's known training list
 (that list is missing about 15 names).
@@ -54,7 +54,7 @@ No test or validation book is in it, and none of the 7 file names is in harsha's
   `brahmottara`), and there is some English. It has not been checked against the scans.
 
 ## corpus_clean: the same text without markup
-Made by `python3 clean_corpus.py`. Use this one for training. 15,343 lines from 6 books; `counts.json`
+Made by `python3 data_prep/clean_corpus.py`. Use this one for training. 15,343 lines from 6 books; `counts.json`
 has the number of words with each old letter.
 
 - `vemana` is left out: a note in that book says its editor removed the letter ఱ on purpose.
@@ -62,7 +62,7 @@ has the number of words with each old letter.
 - Lines with any English letters were dropped. Verse lines can end in the middle of a word.
 
 ## More check pages (fetched 2026-12-21)
-`fetch_more_pages.py` fetched 10 random validated pages from each of 4 books that are not used for
+`data_prep/fetch_more_pages.py` fetched 10 random validated pages from each of 4 books that are not used for
 training. It skips pages with fewer than 5 ఁ. `more_pages.json` lists every page with its licence.
 
 | Code | Book | Folder | Use |

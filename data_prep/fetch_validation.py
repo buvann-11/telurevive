@@ -1,6 +1,6 @@
 """Fetch 10 validated pages (text only) for the two validation books.
 
-Run:  python3 fetch_validation.py
+Run:  python3 data_prep/fetch_validation.py
 It picks 5 random pages per book from the pages Wikisource marks as
 validated (level 4), skipping pages that are mostly English or nearly empty.
 It saves the original wikitext and a plain-text copy in data/validation.

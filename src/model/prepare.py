@@ -11,6 +11,7 @@ import glob
 import json
 import os
 import random
+import shutil
 import sys
 import tomllib
 
@@ -20,7 +21,6 @@ sys.path[:0] = [os.path.join(ROOT, "src", d) for d in ("bpe", "synth", "restore"
 from bpe import TeluguBPE
 from make_pairs import make_pairs
 from restore import modernise
-
 
 
 def data_folder(cfg):
@@ -92,7 +92,6 @@ def main():
         print(f"{name}: {len(texts)} pieces, {sum(t.count('ఁ') for t in texts)} ఁ, {sum(t.count('ఱ') for t in texts)} ఱ")
 
     if "reuse_bpe" in cfg["bpe"]:                  # keep the tokenizer of an earlier model, to train on from it
-        import shutil
         shutil.copy(os.path.join(HERE, cfg["bpe"]["reuse_bpe"]), os.path.join(DATA, "bpe.json"))
         return
     lines = [line for b in train_blocks for line in b]

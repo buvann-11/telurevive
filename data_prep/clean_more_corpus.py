@@ -1,6 +1,6 @@
 """Clean the extra training text and remove every page that overlaps a check page.
 
-Run:  python3 clean_more_corpus.py      (no internet needed)
+Run:  python3 data_prep/clean_more_corpus.py      (no internet needed)
 Reads data/corpus_more/*.txt and writes data/corpus_more_clean/*.txt plus counts.json.
 """
 

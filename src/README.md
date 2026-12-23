@@ -1,4 +1,4 @@
-# Model code (early pieces)
+# Model code
 
 Run from the repo folder. `model` needs MLX (`pip install mlx`) and the tests need pytest. Everything
 else is plain Python.
@@ -80,7 +80,7 @@ It says nothing yet about new text.
 
 **With 28 more books.** Same steps with `restore_more.toml` (about 1.4 million words of training text):
 
-    python3 fetch_more_corpus.py && python3 clean_more_corpus.py      # needs internet, about 40 minutes
+    python3 data_prep/fetch_more_corpus.py && python3 data_prep/clean_more_corpus.py      # needs internet, about 40 minutes
     .venv/bin/python src/model/prepare.py --config src/model/restore_more.toml
     .venv/bin/python src/model/train_restore.py --config src/model/restore_more.toml --tokenizer bpe --out runs/bpe_more
 
@@ -100,12 +100,9 @@ word-piece model with such pairs, and lets the model turn ం into ఁ. Result: 
 fixed (before: 0), and 333 of 513 on set D with every ఁ written as ం (before: 48). On normal set D it
 puts back 317 (before: 351) with 108 wrong changes (before: 133).
 
-A little under 3 of every 10 changes are still wrong, so the output needs a human check. On real
-Gemini output (3 pages, 14 words) no version fixes anything yet.
+A little under 3 of every 10 changes are still wrong, so the output needs a human check. The Gemini
+test is only 3 pages and 14 words, so 7 of 14 is a first sign, not a result.
 
 ## Tests
 
-    python3 -m pytest -q src/bpe
-    python3 -m pytest -q src/synth
-    python3 -m pytest -q src/restore
-    python3 -m pytest -q src/model
+    .venv/bin/python -m pytest -q

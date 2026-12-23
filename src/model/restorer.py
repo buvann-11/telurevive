@@ -16,10 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "restore"))
 from prepare import cut
 from restore import ARASUNNA, RRA, modernise
-
-ANUSVARA = "ం"
 from train import pad
 
+ANUSVARA = "ం"
 HIDDEN = "\u200b\u200c\u200d\ufeff"                 # invisible characters, removed from the training text too
 SIGN = re.compile("[\u0c00-\u0c04\u0c3c\u0c3e-\u0c56]")   # signs that belong to the letter before them
 
@@ -54,9 +53,8 @@ def put_back(original, restored):
 
 def same_letters(restored, plain):
     """True if restored differs from plain only by added ఁ, ర -> ఱ, or ం -> ఁ."""
-    a = modernise(restored.replace(ARASUNNA, ANUSVARA))
-    b = plain
-    return len(a) >= len(b) and modernise(restored).replace(ANUSVARA, "") == plain.replace(ANUSVARA, "")
+    same = modernise(restored).replace(ANUSVARA, "") == plain.replace(ANUSVARA, "")
+    return same and len(restored) >= len(plain)          # shorter would mean a ం was lost
 
 
 class ModelRestorer:

@@ -1,6 +1,6 @@
 """Score OCR tools on 20 old Telugu pages against the proofread text.
 
-Run:  python3 score.py
+Run:  python3 tools/score.py
 It needs no installs. It prints one table and saves every page's numbers
 in results/scores_per_page.json.
 """
