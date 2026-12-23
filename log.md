@@ -418,3 +418,26 @@ Totals come from the Wikisource gold text.
 **Next:**
 - Rewrite the README introduction and `edit_distance` in my own words.
 - Look at the 3 unclear words on the scans.
+
+## 2026-12-23 (Day 7)
+
+**Did:**
+- Added an optional copy step to the model (pointer-generator, See et al. 2017): at each step it can copy a token straight from the input instead of writing it (`copy = true`).
+- Trained the word-piece model from scratch with the ం practice pairs from the start (`src/model/scratch_plain.toml`, 68.6 minutes, 6 rounds).
+- The copy model (`scratch_copy.toml`) was started, then paused after 3 minutes at my request. It still has to be trained.
+
+**Result (validation pages, which are used to pick the design):**
+
+| Model | Validation (459) | Wrong changes |
+|---|---|---|
+| Word pieces, trained on in 2 steps (`bpe_anu`) | 307 fixed | 102 |
+| Word pieces, from scratch (`scratch_plain`) | 276 fixed | 93 |
+
+**Problems / risks:**
+- The model trained from scratch had 6 rounds; `bpe_anu` had 6 + 2. Its held-out loss was still falling at the end, so it probably needs more rounds.
+
+**My answer (in my words):** Why would a copy step make fewer wrong changes?
+- (Not answered yet.)
+
+**Next:**
+- Train the copy model when I say so, then compare it with `scratch_plain` on the validation pages.
