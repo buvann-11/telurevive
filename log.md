@@ -441,3 +441,30 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Train the copy model when I say so, then compare it with `scratch_plain` on the validation pages.
+
+## 2026-12-25 (Day 8)
+
+**Did:**
+- Trained the copy model from scratch (`src/model/scratch_copy.toml`, 71.1 minutes, 6 rounds, best held-out loss 0.0669). It has the same data, seed and settings as `scratch_plain` (best 0.0660), plus the copy step.
+- Scored both on all sets (`src/model/results_extra/scratch_copy.md`).
+
+**Result (validation pages, which are used to pick the design; bias chosen by fixed − wrong):**
+
+| Model | Validation fixed (459) | Wrong changes | Fixed − wrong |
+|---|---|---|---|
+| `scratch_plain` (bias 0) | 276 | 93 | 183 |
+| `scratch_copy` (bias 0) | 304 | 128 | 176 |
+
+- On validation the plain model wins by 7, which is about the gap between two seeds of the same model, so the copy step makes no clear difference.
+- The copy model fixes more words but also makes more wrong changes. It did not make fewer wrong changes, as I expected.
+- For the record only (not used to choose): on set D the copy model has 315 fixed and 118 wrong; the plain model has 279 fixed and 101 wrong.
+
+**Problems / risks:**
+- One seed each. To call the copy step better or worse I would need 2–3 seeds per model.
+
+**My answer (in my words):** Why did the copy step not reduce wrong changes, when the guarded decoding already allows only tokens that match the input?
+- (Not answered yet.)
+
+**Next:**
+- Keep the plain design (simpler, wins on validation).
+- Look at the 3 unclear words on the scans.
