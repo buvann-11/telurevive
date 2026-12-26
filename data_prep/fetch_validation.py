@@ -61,6 +61,18 @@ def validated_pages(file_name):
 def plain_text(wikitext):
     """Remove Wikisource markup and keep only the printed words."""
     text = re.sub(r"<noinclude>.*?</noinclude>", "", wikitext, flags=re.S)
+    # Footnotes: a <ref> holds an editor's note or a reading from another manuscript.
+    # It is printed at the foot of the page, not inside the line, so move it there.
+    notes = re.findall(r"<ref[^>/]*>(.*?)</ref>", text, flags=re.S)
+    text = re.sub(r"<ref[^>/]*>.*?</ref>|<ref[^>]*/>", "", text, flags=re.S)
+    text += "".join("\n" + note for note in notes)
+    text = re.sub(r"\{\{\s*(nop|anchor)[^{}]*\}\}", "", text)   # markers with no text
+    text = re.sub(r"\{\{\s*left margin\|[^{}|]*\}\}", "", text)  # indent only
+    text = re.sub(r"\{\{\s*Css image crop.*?\}\}", "", text, flags=re.S)  # picture
+    text = re.sub(r"'{2,}", "", text)                           # bold and italic marks
+    # Verse template: {{Telugu poem|type=క.|lines=<poem>...</poem>|ref=61}} -> verse label and lines
+    text = re.sub(r"\{\{\s*Telugu poem\s*\|\s*type=([^|]*)\|\s*lines=(.*?)\|\s*ref=[^{}]*\}\}",
+                  lambda m: m.group(1).strip() + " " + m.group(2), text, flags=re.S)
     text = re.sub(r"<[^>]+>", "", text)                        # tags such as <poem>
     text = re.sub(r"\{\{(p|anchor)\|[^{}]*\}\}", "", text)     # font size, anchors
     text = re.sub(r"\{\{[^{}|]*\|", "", text).replace("}}", "")  # centring

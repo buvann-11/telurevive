@@ -81,3 +81,9 @@ def test_copy_model_only_changes_old_letters(v):
     text = "వాండు ఇంటికి బోయెను మరల"
     out = ModelRestorer(m, v, max_chars=20, anusvara=True).restore(text)
     assert same_letters(out, text)
+
+
+def test_scan_corrections_replace_one_word():
+    from evaluate_restore import corrected
+    text = "అతడు వచ్చెను.\n(నతడు) పోయెను"
+    assert corrected(text, {2: ("నతడు", "నతఁడు")}) == "అతడు వచ్చెను.\n(నతఁడు) పోయెను"

@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [os.path.join(ROOT, "src", "restore"), os.path.join(ROOT, "tools")]
-from restore import Restorer, modernise
+from restore import Restorer, modernise, split_punct
 from run import evaluate, test_sets, train_lines
 from score import clean, edit_distance
 
@@ -38,6 +38,47 @@ def as_pages(files):
     for g in sorted(files):
         gold = open(g, encoding="utf-8").read()
         pages.append((os.path.basename(g), modernise(gold), gold, None))
+    return pages
+
+
+def corrected(text, fixes):
+    """Put in the words that were checked on the scans (data/test2/corrections.tsv).
+    fixes: {word number: (Wikisource word, word on the scan)}, numbered as restore.words counts."""
+    lines, n = [], 0
+    for line in text.split("\n"):
+        toks = []
+        for tok in line.split(" "):
+            pre, core, post = split_punct(tok)
+            if core:
+                if n in fixes:
+                    assert core == fixes[n][0], (core, fixes[n])
+                    core = fixes[n][1]
+                n += 1
+            toks.append(pre + core + post)
+        lines.append(" ".join(toks))
+    return "\n".join(lines)
+
+
+def test2_pages():
+    """Set D, with the scan corrections put in."""
+    fixes = {}
+    for line in open(os.path.join(ROOT, "data/test2/corrections.tsv"), encoding="utf-8").read().splitlines()[1:]:
+        page, number, wiki, scan = line.split("\t")[:4]
+        fixes.setdefault(page + "_gold.txt", {})[int(number)] = (wiki, scan)
+    pages = []
+    for name, _, gold, ok in as_pages(new_pages("data/test2")):
+        gold = corrected(gold, fixes.get(name, {}))
+        pages.append((name, modernise(gold), gold, ok))
+    return pages
+
+
+def gemini_pages(prompt):
+    """Set F: Gemini's reading of the page scans (data/gemini2/PROMPT.md); reference = Wikisource."""
+    pages = []
+    for f in sorted(glob.glob(os.path.join(ROOT, f"data/gemini2/*_gemini_{prompt}.txt"))):
+        page = os.path.basename(f).rsplit("_gemini_", 1)[0]
+        gold = open(os.path.join(ROOT, "data/gemini2", page + "_gold.txt"), encoding="utf-8").read()
+        pages.append((page, open(f, encoding="utf-8").read(), gold, None))
     return pages
 
 
@@ -93,9 +134,11 @@ def main():
 
     res = {"chosen": chosen, "validation": {n: evaluate(fn, val) for n, fn in systems.items()}, "test": {}}
     out = ["| pages | method | old letters put back | words wrongly changed | CER |", "|---|---|---|---|---|"]
-    new = as_pages(new_pages("data/test2"))
+    new = test2_pages()
     tests = {**test_sets(), "D new books": new,
              "E new books, ఁ written as ం": [(n, modernise(ref.replace("ఁ", "ం")), ref, ok) for n, _, ref, ok in new]}
+    for prompt in sorted({f.rsplit("_gemini_", 1)[1][:-4] for f in glob.glob(os.path.join(ROOT, "data/gemini2/*_gemini_*.txt"))}):
+        tests[f"F Gemini reads the scan ({prompt} prompt)"] = gemini_pages(prompt)
     for book in sorted({p[0].split("_")[0] for p in new}):
         tests[f"D, only {book}"] = [p for p in new if p[0].startswith(book)]
     sets = {"Validation": val, **tests}
