@@ -468,3 +468,27 @@ Totals come from the Wikisource gold text.
 **Next:**
 - Keep the plain design (simpler, wins on validation).
 - Look at the 3 unclear words on the scans.
+
+## 2026-12-26 (Day 9)
+
+**Did:**
+- Checked the remaining 34 of the 108 wrong changes on set D against the scans, using sharper scans (1280 px instead of 500 px). 28 were places where the model left out a ఁ that Wikisource has, and 6 were not found in the cut-outs last time.
+- Looked again at the 3 unclear words on the sharper scans.
+- Looked for ఁ that both Wikisource and the model missed: listed gold words whose ఁ form is at least 5 times more common in the training books (5 words), and checked each on the scan.
+
+**Result:**
+- Wikisource was right on all 34.
+- Of the 3 unclear words, నతఁడు (maha p.15) has the ఁ, so the model was right. The other 2 are still unclear.
+- None of the 5 words was missed by both; 4 are printed without ఁ, and 1 is the నతఁడు above.
+- All 108 words checked: Wikisource right 104, model right 2, unclear 2. So set D is reliable; almost all "wrong" changes are real model mistakes.
+- Set D for `bpe_anu` with the 2 corrections: 319/515 fixed, 106 wrong (was 317/513, 108).
+
+**Problems / risks:**
+- Some gold words are two words joined, because Wikisource puts a footnote reading next to the word (for example `ఆరయఁఆరంగఁ`). These need cleaning before the benchmark is released.
+- Only the model's changes were checked; a missed ఁ that no model touched would still be missed.
+
+**My answer (in my words):** Why does checking only the places where the model disagrees favour the model?
+- (Not answered yet.)
+
+**Next:**
+- Repeat the from-scratch training with new seeds (needs the Mac on for about 70 minutes per run).

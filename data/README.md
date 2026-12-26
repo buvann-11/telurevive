@@ -75,3 +75,5 @@ training. It skips pages with fewer than 5 ఁ. `more_pages.json` lists every pa
 All four scans are marked public domain on Wikimedia Commons. The text has not been checked against the scans.
 
 `test2/scan_check.tsv`: words of set D checked by eye on the printed scans (2026-12-22). `test2/corrections.tsv`: places where the scan shows Wikisource is wrong; the Wikisource text itself is not changed.
+
+On 2026-12-26 the rest of the 108 words where the `bpe_anu` model disagreed with Wikisource were checked on sharper scans (1280 px instead of 500 px). Wikisource was right on 104, the model on 2, and 2 are still unclear. Some gold "words" are two words joined, because Wikisource puts a footnote reading (a variant in another manuscript) next to the word it explains, for example `ఆరయఁఆరంగఁ`. These should be split or removed before the benchmark is released.

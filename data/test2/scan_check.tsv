@@ -1,16 +1,24 @@
 n	page	word_index	wikisource	model	scan_verdict	note
 1	basa_p111	8	పాల్కురికి	పాల్కుఱికి	wikisource right	scan agrees with Wikisource
+2	basa_p111	14	నాఁగఁ	నాఁగ	wikisource right	model left out a ఁ that the book prints
+3	basa_p111	22	యనఁగఁ	యనఁగ	wikisource right	model left out a ఁ that the book prints
 4	basa_p111	53	కొండపల్లినాడు	కొండపల్లినాఁడు	wikisource right	scan agrees with Wikisource
+5	basa_p111	66	చేఁబ్రోలఁగూడఁ	చేబ్రోలఁగూడఁ	wikisource right	model left out a ఁ that the book prints
 6	basa_p129	30	ఆంధ్రదేశమున	ఆంధ్రదేశమునఁ	wikisource right	scan agrees with Wikisource
 7	basa_p151	11	వొగయదు	వొగయదుఁ	wikisource right	scan agrees with Wikisource
+8	basa_p151	47	అతిముఱిఁ	అతిముఱి	wikisource right	model left out a ఁ that the book prints
 9	basa_p151	50	నొకపిండికరు	నొకపిండికరుఁ	wikisource right	scan agrees with Wikisource
 10	basa_p151	62	ఆరడి	ఆఱడి	wikisource right	scan agrees with Wikisource
-12	basa_p151	70	ముస్సుముస్సనుచు	ముస్సుముస్సనుచుఁ	not checked	word not in the cut-out, or the text is a footnote reading
+11	basa_p151	64	సాధురేఫముగాఁగూడఁ	సాధురేఫముగాఁగూడ	wikisource right	model left out a ఁ that the book prints
+12	basa_p151	70	ముస్సుముస్సనుచు	ముస్సుముస్సనుచుఁ	wikisource right	editor's note prints ముస్సుముస్సనుచు
 13	basa_p188	34	పొట్టపోర్వు=	పొట్టపోర్వుఁ=	wikisource right	scan agrees with Wikisource
 14	basa_p188	42	పోడేర్చు=	పోఁడేర్చు=	wikisource right	scan agrees with Wikisource
 15	basa_p188	83	వంపుడుగట్ట=	వంపుడుగట్టఁ=	wikisource right	scan agrees with Wikisource
 16	basa_p188	112	వరుపుడము	వఱుపుడము	wikisource right	scan agrees with Wikisource
+17	basa_p274	37	పాలించి(లిచ్చి)యాఁకొనఁగాఁ	పాలించి(లిచ్చి)యాకొనఁగా	wikisource right	model left out a ఁ that the book prints
 18	basa_p274	50	వెరుఁగునో	వెఱుఁగునో	wikisource right	scan agrees with Wikisource
+19	basa_p274	69	ఆరయఁఆరంగఁ	ఆరయఆరంగఁ	wikisource right	model left out a ఁ that the book prints
+20	basa_p274	86	ప్రాణేశుఁపరమేశుఁ	ప్రాణేశుపరమేశుఁ	wikisource right	model left out a ఁ that the book prints
 21	basa_p274	100	గడుపొత్తునట	గడుపొత్తునఁట	wikisource right	scan agrees with Wikisource
 22	basa_p274	112	నర్మిలి	నర్మిలిఁ	wikisource right	scan agrees with Wikisource
 23	basa_p274	131	గడుపునోరిబొట్టను	గడుపునోరిఁబొట్టను	wikisource right	scan agrees with Wikisource
@@ -18,23 +26,41 @@ n	page	word_index	wikisource	model	scan_verdict	note
 25	basa_p274	165	యెత్తంగ	యెత్తఁగ	wikisource right	book prints ం here; model turned it into ఁ
 26	basa_p274	183	నన్నాతి	నన్నాతిఁ	wikisource right	scan agrees with Wikisource
 27	basa_p274	189	యేడ్వంగ	యేడ్వఁగ	wikisource right	book prints ం here; model turned it into ఁ
+28	basa_p316	8	యాత్మలోఁగలఁగి	యాత్మలోఁగలగి	wikisource right	model left out a ఁ that the book prints
 29	basa_p316	23	వొందంగ	వొందఁగ	wikisource right	book prints ం here; model turned it into ఁ
 30	basa_p316	72	నిట్లాత్మనిందాతిదీనోక్తు	నిట్లాత్మనిఁదాతిదీనోక్తు	wikisource right	book prints ం here; model turned it into ఁ
 31	basa_p316	77	జంగమపరతంత్రుఁడంగావికారి	జంగమపరతంత్రుఁడఁగావికారి	wikisource right	book prints ం here; model turned it into ఁ
 32	basa_p316	107	నెఱ్ఱకోకలు	నెఱ్ఱకోకలుఁ	wikisource right	scan agrees with Wikisource
-34	basa_p316	155	నాలింగావతార	నాలిఁగావతార	not checked	word not in the cut-out, or the text is a footnote reading
+33	basa_p316	140	బిజ్జలుఁడుఁదారు	బిజ్జలుఁడుదారు	wikisource right	model left out a ఁ that the book prints
+34	basa_p316	155	నాలింగావతార	నాలిఁగావతార	wikisource right	book prints నాలింగావతార with ం
+35	basa_p350	16	దొకగొఱియఁజేపట్టి	దొకగొరియఁజేపట్టి	wikisource right	model left out a ఁ that the book prints
+36	basa_p350	18	జనఁదెవ్వఁగాద్రి(ది?)వ్వంగఁ	జనదెవ్వగాద్రి(ది?)వ్వంగఁ	wikisource right	model left out a ఁ that the book prints
 37	basa_p350	25	బరువడిబైపడి	బరువడిఁబైపడి	wikisource right	scan agrees with Wikisource
+38	basa_p350	26	వాఁడుఁ	వాఁడు	wikisource right	model left out a ఁ that the book prints
+39	basa_p350	35	దేవాలయముఁజొచ్చెఁ	దేవాలయముజొచ్చెఁ	wikisource right	model left out a ఁ that the book prints
 40	basa_p350	40	మిట్లుగాదేని	మిట్లుగాఁదేని	wikisource right	scan agrees with Wikisource
-41	basa_p350	44	కొనుమిన్మడైనము	కొనుమిన్మఁడైనము	not checked	word not in the cut-out, or the text is a footnote reading
+41	basa_p350	44	కొనుమిన్మడైనము	కొనుమిన్మఁడైనము	wikisource right	footnote 3 prints మిన్మడైన
+42	basa_p350	65	భువిఁబసిఁడియకాదె	భువిబసిఁడియకాదె	wikisource right	model left out a ఁ that the book prints
+43	basa_p350	102	దయాపరుఁడెచ్చోటఁగలఁడు	దయాపరుఁడెచ్చోటగలఁడు	wikisource right	model left out a ఁ that the book prints
+44	basa_p350	148	గొఱియఁ	గొఱియ	wikisource right	model left out a ఁ that the book prints
 45	basa_p350	162	సిగ్గుగా	సిగ్గుగాఁ	wikisource right	scan agrees with Wikisource
 46	basa_p350	164	శూన్యంపుగొల్ల	శూన్యంపుఁగొల్ల	wikisource right	scan agrees with Wikisource
+47	basa_p393	31	రోఁజుచుఁబొంగుచు	రోజుచుఁబొంగుచు	wikisource right	model left out a ఁ that the book prints
 48	basa_p393	32	మ్రోయుచుమ్రోగుచు	మ్రోయుచుమ్రోఁగుచు	wikisource right	scan agrees with Wikisource
+49	basa_p393	36	నెడనెడఁగడువలోఁబడఁగడచుచును	నెడనెడగడువలోఁబడగడచుచును	wikisource right	model left out a ఁ that the book prints
 50	basa_p393	40	రామనాథుండు	రామనాథుఁడు	wikisource right	book prints ం here; model turned it into ఁ
 51	basa_p393	66	విటతటముగ	విటతటముగఁ	wikisource right	scan agrees with Wikisource
+52	basa_p393	67	దిశాతటములఁగప్పఁ	దిశాతటములగప్పఁ	wikisource right	model left out a ఁ that the book prints
 53	basa_p393	73	నటుగూడ	నటుగూడఁ	wikisource right	scan agrees with Wikisource
 54	basa_p393	91	దల్లడంబందుచు	దల్లడఁబందుచు	wikisource right	book prints ం here; model turned it into ఁ
-57	basa_p393	121	మారుడిగ'''నుపురి	మాఱుడిగ'''నుపురి	not checked	word not in the cut-out, or the text is a footnote reading
-61	basa_p79	93	పాల్కురికి	పాల్కుఱికి	not checked	word not in the cut-out, or the text is a footnote reading
+55	basa_p393	92	ధరఁజాఁగి	ధరఁజాగి	wikisource right	model left out a ఁ that the book prints
+56	basa_p393	98	లింగసహితుఁగాఁజేసి	లింగసహితుగాఁజేసి	wikisource right	model left out a ఁ that the book prints
+57	basa_p393	121	మారుడిగ'''నుపురి	మాఱుడిగ'''నుపురి	wikisource right	book prints మారుడిగ with ర
+58	basa_p393	127	రనఁగఁ	రనఁగ	wikisource right	model left out a ఁ that the book prints
+59	basa_p393	130	భక్తుఁడైయుండఁ	భక్తుఁడైయుండ	wikisource right	model left out a ఁ that the book prints
+60	basa_p393	145	బరవాదిజైనులఁబఱపక	బరవాదిజైనులబఱపక	wikisource right	model left out a ఁ that the book prints
+61	basa_p79	93	పాల్కురికి	పాల్కుఱికి	wikisource right	book prints పాల్కురికి with ర
+62	basa_p79	103	విడిచినట్టున్నాఁడు.బిజ్జలుఁడు	విడిచినట్టున్నాడు.బిజ్జలుఁడు	wikisource right	model left out a ఁ that the book prints
 63	maha_p120	40	నారంభించ	నారంభించఁ	wikisource right	scan agrees with Wikisource
 64	maha_p120	41	బీదవాడగుటచే	బీదవాఁడగుటచే	wikisource right	scan agrees with Wikisource
 65	maha_p120	87	పూటకుఁగూడ	పూటకుఁగూడఁ	wikisource right	scan agrees with Wikisource
@@ -42,8 +68,9 @@ n	page	word_index	wikisource	model	scan_verdict	note
 67	maha_p152	35	అతడు	అతఁడు	wikisource right	scan agrees with Wikisource
 68	maha_p152	53	డనువానివద్దకుబోయి	డనువానివద్దకుఁబోయి	wikisource right	scan agrees with Wikisource
 69	maha_p152	75	యుద్యోగమున	యుద్యోగమునఁ	wikisource right	scan agrees with Wikisource
+70	maha_p15	32	వాఁడుకాఁడు	వాడుకాఁడు	wikisource right	model left out a ఁ that the book prints
 71	maha_p15	49	పాండిత్యమువరకును	పాండిత్యమువఱకును	wikisource right	scan agrees with Wikisource
-72	maha_p15	86	నతడు	నతఁడు	unsure	mark too small to read on this scan
+72	maha_p15	86	నతడు	నతఁడు	model right	book prints నతఁడు; seen on a 1280 px scan, 2026-12-26
 73	maha_p201	7	మొత్తముమీద	మొత్తముమీఁద	wikisource right	scan agrees with Wikisource
 74	maha_p201	32	జీజీభాయిగారికి	జీజీభాయిగారికిఁ	wikisource right	scan agrees with Wikisource
 75	maha_p201	43	నెవరికిం	నెవరికిఁ	wikisource right	book prints ం here; model turned it into ఁ
@@ -52,20 +79,21 @@ n	page	word_index	wikisource	model	scan_verdict	note
 78	maha_p261	91	వితంతువులకు	వితంతువులకుఁ	wikisource right	scan agrees with Wikisource
 79	maha_p261	92	దలగొరిగించుటయతఁడొప్పుకొనలేదు	దలఁగొఱిగించుటయతఁడొప్పుకొనలేదు	wikisource right	scan agrees with Wikisource
 80	maha_p261	107	సత్ప్రవర్తకుడై	సత్ప్రవర్తకుఁడై	wikisource right	scan agrees with Wikisource
-81	maha_p261	121	నామెయుం	నామెయుఁ	not checked	word not in the cut-out, or the text is a footnote reading
+81	maha_p261	121	నామెయుం	నామెయుఁ	wikisource right	book prints నామెయుం with ం
 82	maha_p281	18	మరణదండనవిధింపవలదనియు	మరణదండనవిధింపవలదనియుఁ	wikisource right	scan agrees with Wikisource
 83	maha_p281	20	విధింపు	విధింపుఁ	wikisource right	scan agrees with Wikisource
 84	maha_p281	44	చక్కగ	చక్కఁగఁ	wikisource right	scan agrees with Wikisource
 85	maha_p281	88	మనదేశము	మనదేశముఁ	wikisource right	scan agrees with Wikisource
 86	maha_p282	4	నెవరికిం	నెవరికిఁ	wikisource right	book prints ం here; model turned it into ఁ
-88	maha_p282	31	యేఁబదిమూడేండ్ల	యేఁబదిమూఁడేండ్ల	unsure	mark too small to read on this scan
+87	maha_p282	19	వఱకుఁ	వఱకు	wikisource right	model left out a ఁ that the book prints
+88	maha_p282	31	యేఁబదిమూడేండ్ల	యేఁబదిమూఁడేండ్ల	unsure	mark unclear even on a 1280 px scan
 89	maha_p289	8	మెలకువతో	మెలఁకువతో	wikisource right	scan agrees with Wikisource
 90	maha_p289	12	నిరపాయముగా	నిరపాయముగాఁ	wikisource right	scan agrees with Wikisource
 91	maha_p289	25	చేయుచున్నాడని	చేయుచున్నాఁడని	wikisource right	scan agrees with Wikisource
 92	maha_p289	31	కారణముగ	కారణముగఁ	model right	book prints కారణముగఁ; Wikisource left out the ఁ
 93	maha_p289	39	యచ్చట	యచ్చటఁ	wikisource right	scan agrees with Wikisource
 94	maha_p289	65	మేర్పరచి	మేర్పఱచి	wikisource right	scan agrees with Wikisource
-95	maha_p37	8	దేవేంద్రనాథుడు	దేవేంద్రనాథుఁడు	unsure	mark too small to read on this scan
+95	maha_p37	8	దేవేంద్రనాథుడు	దేవేంద్రనాథుఁడు	unsure	mark unclear even on a 1280 px scan
 96	maha_p37	11	మరునాఁటినుండియు	మఱునాఁటినుండియు	wikisource right	scan agrees with Wikisource
 97	maha_p37	22	నాటిరాత్రి	నాఁటిరాత్రి	wikisource right	scan agrees with Wikisource
 98	maha_p37	56	బారవశ్యము	బారవశ్యముఁ	wikisource right	scan agrees with Wikisource
