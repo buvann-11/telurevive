@@ -1,0 +1,87 @@
+Made by evaluate_restore.py on 2026-12-26, after the gold pages were cleaned (footnotes moved to the foot of the page) and the 2 scan corrections were put into set D. Set D is the fairest test: nothing was tuned on it.
+Set B is Gemini fixing Tesseract text (the old way): Tesseract had already lost every old letter.
+
+Numbers to learn: word-piece models 7,133,184; copy model (scratch_copy) 7,265,025; single-letter models 5,566,720.
+
+| pages | method | old letters put back | words wrongly changed | CER |
+|---|---|---|---|---|
+| Validation | do nothing | 0/459 = 0% | 0 | 1.48% |
+| Validation | simple word list | 44/459 = 10% | 35 | 1.43% |
+| Validation | simple word list, more books | 144/459 = 31% | 54 | 1.16% |
+| Validation | transformer (bpe_more) | 349/459 = 76% | 84 | 0.57% |
+| Validation | transformer (char_more) | 332/459 = 72% | 84 | 0.60% |
+| Validation | transformer (bpe_anu) | 307/459 = 67% | 102 | 0.79% |
+| Validation | transformer (char_anu) | 302/459 = 66% | 111 | 0.79% |
+| Validation | transformer (bpe_anu_seed7) | 301/459 = 66% | 95 | 0.76% |
+| Validation | transformer (scratch_plain) | 276/459 = 60% | 93 | 0.82% |
+| Validation | transformer (scratch_copy) | 304/459 = 66% | 128 | 0.85% |
+| A synthetic (rule-modernised gold) | do nothing | 0/158 = 0% | 0 | 2.42% |
+| A synthetic (rule-modernised gold) | simple word list | 20/158 = 13% | 10 | 2.26% |
+| A synthetic (rule-modernised gold) | simple word list, more books | 37/158 = 23% | 25 | 2.14% |
+| A synthetic (rule-modernised gold) | transformer (bpe_more) | 77/158 = 49% | 47 | 1.91% |
+| A synthetic (rule-modernised gold) | transformer (char_more) | 95/158 = 60% | 38 | 1.36% |
+| A synthetic (rule-modernised gold) | transformer (bpe_anu) | 71/158 = 45% | 34 | 1.76% |
+| A synthetic (rule-modernised gold) | transformer (char_anu) | 89/158 = 56% | 34 | 1.37% |
+| A synthetic (rule-modernised gold) | transformer (bpe_anu_seed7) | 66/158 = 42% | 28 | 1.76% |
+| A synthetic (rule-modernised gold) | transformer (scratch_plain) | 64/158 = 40% | 65 | 2.43% |
+| A synthetic (rule-modernised gold) | transformer (scratch_copy) | 76/158 = 48% | 42 | 1.70% |
+| B Gemini output | do nothing | 0/14 = 0% | 0 | 13.66% |
+| B Gemini output | simple word list | 0/14 = 0% | 4 | 13.81% |
+| B Gemini output | simple word list, more books | 0/14 = 0% | 10 | 14.12% |
+| B Gemini output | transformer (bpe_more) | 0/14 = 0% | 4 | 13.93% |
+| B Gemini output | transformer (char_more) | 0/14 = 0% | 4 | 13.93% |
+| B Gemini output | transformer (bpe_anu) | 7/14 = 50% | 4 | 13.32% |
+| B Gemini output | transformer (char_anu) | 6/14 = 43% | 8 | 13.48% |
+| B Gemini output | transformer (bpe_anu_seed7) | 6/14 = 43% | 4 | 13.36% |
+| B Gemini output | transformer (scratch_plain) | 5/14 = 36% | 6 | 13.51% |
+| B Gemini output | transformer (scratch_copy) | 6/14 = 43% | 5 | 13.32% |
+| C Wikisource-dropped gold | do nothing | 0/29 = 0% | 0 | 6.81% |
+| C Wikisource-dropped gold | simple word list | 2/29 = 7% | 3 | 6.80% |
+| C Wikisource-dropped gold | simple word list, more books | 7/29 = 24% | 8 | 6.72% |
+| C Wikisource-dropped gold | transformer (bpe_more) | 16/29 = 55% | 13 | 6.61% |
+| C Wikisource-dropped gold | transformer (char_more) | 13/29 = 45% | 8 | 6.64% |
+| C Wikisource-dropped gold | transformer (bpe_anu) | 14/29 = 48% | 11 | 6.67% |
+| C Wikisource-dropped gold | transformer (char_anu) | 13/29 = 45% | 9 | 6.74% |
+| C Wikisource-dropped gold | transformer (bpe_anu_seed7) | 14/29 = 48% | 12 | 6.69% |
+| C Wikisource-dropped gold | transformer (scratch_plain) | 13/29 = 45% | 11 | 6.64% |
+| C Wikisource-dropped gold | transformer (scratch_copy) | 14/29 = 48% | 9 | 6.71% |
+| D new books | do nothing | 0/521 = 0% | 0 | 2.25% |
+| D new books | simple word list | 44/521 = 8% | 23 | 2.16% |
+| D new books | simple word list, more books | 135/521 = 26% | 38 | 1.82% |
+| D new books | transformer (bpe_more) | 356/521 = 68% | 130 | 1.05% |
+| D new books | transformer (char_more) | 350/521 = 67% | 128 | 1.10% |
+| D new books | transformer (bpe_anu) | 321/521 = 62% | 105 | 1.18% |
+| D new books | transformer (char_anu) | 325/521 = 62% | 113 | 1.17% |
+| D new books | transformer (bpe_anu_seed7) | 324/521 = 62% | 103 | 1.16% |
+| D new books | transformer (scratch_plain) | 288/521 = 55% | 97 | 1.28% |
+| D new books | transformer (scratch_copy) | 323/521 = 62% | 111 | 1.19% |
+| E new books, ఁ written as ం | do nothing | 0/521 = 0% | 0 | 2.25% |
+| E new books, ఁ written as ం | simple word list | 9/521 = 2% | 18 | 2.28% |
+| E new books, ఁ written as ం | simple word list, more books | 26/521 = 5% | 31 | 2.27% |
+| E new books, ఁ written as ం | transformer (bpe_more) | 48/521 = 9% | 108 | 2.49% |
+| E new books, ఁ written as ం | transformer (char_more) | 51/521 = 10% | 110 | 2.46% |
+| E new books, ఁ written as ం | transformer (bpe_anu) | 342/521 = 66% | 109 | 1.04% |
+| E new books, ఁ written as ం | transformer (char_anu) | 397/521 = 76% | 108 | 0.87% |
+| E new books, ఁ written as ం | transformer (bpe_anu_seed7) | 334/521 = 64% | 117 | 1.11% |
+| E new books, ఁ written as ం | transformer (scratch_plain) | 360/521 = 69% | 100 | 0.91% |
+| E new books, ఁ written as ం | transformer (scratch_copy) | 406/521 = 78% | 117 | 0.85% |
+| D, only basa | do nothing | 0/330 = 0% | 0 | 2.89% |
+| D, only basa | simple word list | 21/330 = 6% | 12 | 2.80% |
+| D, only basa | simple word list, more books | 74/330 = 22% | 17 | 2.40% |
+| D, only basa | transformer (bpe_more) | 206/330 = 62% | 69 | 1.33% |
+| D, only basa | transformer (char_more) | 217/330 = 66% | 69 | 1.28% |
+| D, only basa | transformer (bpe_anu) | 180/330 = 55% | 61 | 1.60% |
+| D, only basa | transformer (char_anu) | 196/330 = 59% | 60 | 1.43% |
+| D, only basa | transformer (bpe_anu_seed7) | 182/330 = 55% | 57 | 1.53% |
+| D, only basa | transformer (scratch_plain) | 156/330 = 47% | 55 | 1.73% |
+| D, only basa | transformer (scratch_copy) | 178/330 = 54% | 59 | 1.61% |
+| D, only maha | do nothing | 0/191 = 0% | 0 | 1.58% |
+| D, only maha | simple word list | 23/191 = 12% | 11 | 1.48% |
+| D, only maha | simple word list, more books | 61/191 = 32% | 21 | 1.21% |
+| D, only maha | transformer (bpe_more) | 150/191 = 78% | 61 | 0.77% |
+| D, only maha | transformer (char_more) | 133/191 = 70% | 59 | 0.91% |
+| D, only maha | transformer (bpe_anu) | 141/191 = 74% | 44 | 0.74% |
+| D, only maha | transformer (char_anu) | 129/191 = 68% | 53 | 0.90% |
+| D, only maha | transformer (bpe_anu_seed7) | 142/191 = 74% | 46 | 0.77% |
+| D, only maha | transformer (scratch_plain) | 132/191 = 69% | 42 | 0.81% |
+| D, only maha | transformer (scratch_copy) | 145/191 = 76% | 52 | 0.74% |

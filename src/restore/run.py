@@ -5,7 +5,8 @@ Run from the repo folder: python3 src/restore/run.py
 Train: data/corpus_clean (6 books; no test or validation book).
 Test (3 test books, evaluation only, never training):
   A synthetic : cp20 gold pages that kept ఁ (>=5), fully modernised by rule (drop ఁ, ఱ->ర); reference = gold.
-  B gemini    : cp1 Gemini "fix" outputs (3 pages); reference = gold.
+  B gemini    : cp1 Gemini "fix" outputs of Tesseract text (3 pages); reference = gold. Tesseract had
+                already lost the old letters, so this shows the model, not what Gemini itself drops.
   C wikisource: cp20 gold pages where Wikisource dropped ఁ; input = gold; reference = harsha words
                 that arjuna also produced (two OCR models agree = likely what the scan prints).
 """
@@ -41,7 +42,7 @@ def test_sets():
             C.append((os.path.basename(g)[:-9], gold, read(g.replace("_gold", "_harsha")), arj.__contains__))
     B = [(n, read(os.path.join(cp1, f"{n}_gemini.txt")), read(os.path.join(cp1, f"{n}_gold.txt")), None)
          for n in ("p43", "gee51", "kri23")]
-    return {"A synthetic (rule-modernised gold)": A, "B Gemini output": B, "C Wikisource-dropped gold": C}
+    return {"A synthetic (rule-modernised gold)": A, "B Gemini fixing Tesseract text (old way)": B, "C Wikisource-dropped gold": C}
 
 
 def evaluate(restore_fn, pages):

@@ -492,3 +492,11 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Repeat the from-scratch training with new seeds (needs the Mac on for about 70 minutes per run).
+
+**Later the same day:**
+- Cleaned the gold text of all check pages (`plain_text` in `data_prep/fetch_validation.py`). Wikisource puts a footnote (`<ref>`, often a reading from another manuscript) right next to the word it explains, which joined two words, for example `ఆరయఁఆరంగఁ`. Footnotes now go to the end of the page, where the book prints them. Leftover markup (`'''`, `5em`, `{{nop`) is gone too. 8 set D pages and 4 validation pages changed; set D now has 521 words to fix instead of 513.
+- Scoring now puts the 2 scan corrections into set D.
+- Rescored all 7 saved models (`src/model/results_extra/cleaned_gold.md`). Validation did not change, so the chosen bias values stayed the same.
+- Set D: `bpe_more` 356/521 fixed, 130 wrong; `bpe_anu` 321/521, 105 wrong; `scratch_plain` 288/521, 97 wrong; `scratch_copy` 323/521, 111 wrong.
+- Prepared set F, a fresh Gemini test: 6 pages from 2 books used nowhere else, given to Gemini as page pictures, so any lost letter is Gemini's own doing (`data/gemini2/PROMPT.md`, `data_prep/fetch_gemini_pages.py`, `tools/gemini_letters.py`). It needs someone to paste the pages into Gemini.
+- Found that the old set B input (Tesseract) had no ఁ or ఱ at all, but Gemini's answers had 29 ఁ and 18 ఱ (the pages print 47 and 18), so Gemini put some old letters back by itself. Set B cannot show what Gemini drops, so it is now labelled as the old way.

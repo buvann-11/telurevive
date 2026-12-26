@@ -76,4 +76,14 @@ All four scans are marked public domain on Wikimedia Commons. The text has not b
 
 `test2/scan_check.tsv`: words of set D checked by eye on the printed scans (2026-12-22). `test2/corrections.tsv`: places where the scan shows Wikisource is wrong; the Wikisource text itself is not changed.
 
-On 2026-12-26 the rest of the 108 words where the `bpe_anu` model disagreed with Wikisource were checked on sharper scans (1280 px instead of 500 px). Wikisource was right on 104, the model on 2, and 2 are still unclear. Some gold "words" are two words joined, because Wikisource puts a footnote reading (a variant in another manuscript) next to the word it explains, for example `ఆరయఁఆరంగఁ`. These should be split or removed before the benchmark is released.
+On 2026-12-26 the rest of the 108 words where the `bpe_anu` model disagreed with Wikisource were checked on sharper scans (1280 px instead of 500 px). Wikisource was right on 104, the model on 2, and 2 are still unclear. Some gold "words" are two words joined, because Wikisource puts a footnote reading (a variant in another manuscript) next to the word it explains, for example `ఆరయఁఆరంగఁ`. The same day the gold text of every page was rebuilt from the saved `*_wikitext.txt` with a better
+clean-up (`plain_text` in `data_prep/fetch_validation.py`): footnotes (`<ref>`) are moved to the end of
+the page, where the book prints them, and leftover markup (`'''` bold marks, `5em`, `{{nop`, picture
+settings) is removed. 8 set D pages and 4 validation pages changed. The old gold is kept in `runs/gold_old/`
+on the Mac only. 11 of the 108 checked words were joined words of this kind; `scan_check.tsv` marks them
+with `-` as their word number. Scoring puts the scan corrections (`corrections.tsv`) into set D.
+
+## gemini2: set F, Gemini reads page scans
+6 validated pages from 2 books used nowhere else (Rangaraya Charitramu; Akkanna Madannala Charitra).
+Gemini is given the page picture, not OCR text. How to run it and what to record: `gemini2/PROMPT.md`.
+Count the old letters Gemini kept with `python3 tools/gemini_letters.py`. Test only: never train or tune on these.
