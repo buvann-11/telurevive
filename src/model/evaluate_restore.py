@@ -73,6 +73,25 @@ def test2_pages():
     return pages
 
 
+def real_pages():
+    """Set G: Wikisource text as it stands, on the 10 cp20 pages where the proofreaders left out ఁ.
+    Reference = the same text with the old letters read off the scans (data/cp20/scan_reads.tsv);
+    words whose scan reading was unclear (scan_unsure.tsv) are not scored."""
+    fixes, unsure = {}, {}
+    for line in open(os.path.join(ROOT, "data/cp20/scan_reads.tsv"), encoding="utf-8").read().splitlines()[1:]:
+        page, number, wiki, scan = line.split("\t")[:4]
+        fixes.setdefault(page, {})[int(number)] = (wiki, scan)
+    for line in open(os.path.join(ROOT, "data/cp20/scan_unsure.tsv"), encoding="utf-8").read().splitlines()[1:]:
+        page, wiki = line.split("\t")[:2]
+        unsure.setdefault(page, set()).add(wiki)
+    pages = []
+    for page in sorted(fixes):
+        gold = open(os.path.join(ROOT, "data/cp20", page + "_gold.txt"), encoding="utf-8").read()
+        skip = unsure.get(page, set())
+        pages.append((page, gold, corrected(gold, fixes[page]), lambda w, skip=skip: w not in skip))
+    return pages
+
+
 def gemini_pages(prompt):
     """Set F: Gemini's reading of the page scans (data/gemini2/PROMPT.md); reference = Wikisource."""
     pages = []
@@ -105,6 +124,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="*", help="run folders (default: every finished one in runs/)")
     ap.add_argument("--out", default=HERE)
+    ap.add_argument("--sets", nargs="*", help="score only test sets whose name starts with one of these")
+    ap.add_argument("--chosen", nargs="*", help="earlier results.json files: reuse the bias they picked on validation")
     ap.add_argument("--validation-only", action="store_true", help="do not touch the test pages")
     a = ap.parse_args()
     runs = a.runs or sorted(os.path.dirname(p) for p in glob.glob(os.path.join(ROOT, "runs/*/best.safetensors")))
@@ -116,18 +137,24 @@ def main():
     if more:
         lines = train_lines() + [line for f in more for line in open(f, encoding="utf-8").read().splitlines()]
         systems["simple word list, more books"] = Restorer(use_suffix=False).fit(lines).restore
-    val, chosen = validation_pages(), {}
+    val, chosen, known = validation_pages(), {}, {}
+    for f in a.chosen or []:
+        known.update({k: v["bias"] for k, v in json.load(open(f, encoding="utf-8"))["chosen"].items()})
     for run in runs:
         name = f"transformer ({os.path.basename(os.path.normpath(run))})"
         model, vocab, cfg = load_run(run)
         anu = cfg["data"].get("anusvara", 0) > 0          # trained to turn ం back into ఁ
         tried = {}
-        for bias in BIASES:
+        for bias in ([] if name in known else BIASES):
             tried[bias] = evaluate(ModelRestorer(model, vocab, cfg["data"]["max_chars"], bias, anusvara=anu).restore, val)
             print(f"{name} validation, bias {bias:+}: fixed {tried[bias]['fixed']}/{tried[bias]['need']}, "
                   f"wrong {tried[bias]['wrong']}", flush=True)
-        best = max(BIASES, key=lambda b: (net(tried[b]), -abs(b)))
-        chosen[name] = {"bias": best, "validation": {str(b): s for b, s in tried.items()}}
+        if name in known:
+            best = known[name]
+            chosen[name] = {"bias": best, "validation": "reused from --chosen"}
+        else:
+            best = max(BIASES, key=lambda b: (net(tried[b]), -abs(b)))
+            chosen[name] = {"bias": best, "validation": {str(b): s for b, s in tried.items()}}
         systems[name] = ModelRestorer(model, vocab, cfg["data"]["max_chars"], best, anusvara=anu).restore
 
     if a.validation_only:
@@ -145,6 +172,12 @@ def main():
         tests[f"F ({prompt}), Wikisource shown as a source"] = [p for p in pages if (p[0], prompt) in WIKISOURCE_SHOWN]
     for book in sorted({p[0].split("_")[0] for p in new}):
         tests[f"D, only {book}"] = [p for p in new if p[0].startswith(book)]
+    real = real_pages()
+    tests["G Wikisource as it stands, checked on scans"] = real
+    for book in ("and", "kri"):
+        tests[f"G, only {book}"] = [p for p in real if p[0].startswith(book)]
+    if a.sets:
+        tests = {k: v for k, v in tests.items() if k.startswith(tuple(a.sets))}
     sets = {"Validation": val, **tests}
     for set_name, pages in sets.items():
         for name, fn in systems.items():

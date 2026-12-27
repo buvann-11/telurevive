@@ -527,3 +527,16 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Write up the seed spread and set F for the paper.
+
+**Afternoon, 2026-12-27 (not finished; scores below are preliminary):**
+- Started set G, the real-text test: the 10 cp20 pages where Wikisource's proofread text left out ఁ (5 pages of Andhrula Charitramu: and_p13, p169, p234, p268, p299; 5 of Krishivaludu: kri_p12, p16, p18, p41, p44). The models get the Wikisource text as it stands; nothing was removed by us.
+- Checked the books are not in training: no 6-word run of these pages appears in any of the 72 training files, and the book names are on the test-book list.
+- Read the old letters off the scans (1920 px pictures for Andhrula Charitramu, whose scan is blurred). This reading was done by an AI assistant, not by a person. 152 words need an old letter (148 ఁ, plus 4 where Wikisource wrote ర for ఱ); 11 unclear words are left out of the score (`data/cp20/scan_reads.tsv`, `data/cp20/scan_unsure.tsv`). The test scores 1,073 words.
+- First scores (`src/model/results_extra/real_text_preliminary.md`), fixed / wrong out of 152: word list (more books) 43 / 11; `bpe_more` 113 / 27; `char_more` 105 / 17; the 3 full runs 95, 99, 91 fixed with 23, 22, 20 wrong.
+
+**Problems / risks:**
+- Not final. The models made 74 kinds of change that the scan reading calls wrong (`data/cp20/model_proposals_to_check.txt`). These must be checked on the scans, because the reading can miss letters: one already looks like a miss (kri_p18 సుఖవిషాదపు, which the scan prints as సుఖవిషాదపుఁ).
+- The Andhrula Charitramu scan is blurred, so a person should check those pages too.
+
+**Next:**
+- Check the 74 proposals on the scans, fix the reading, rescore, then update the README.
