@@ -500,3 +500,9 @@ Totals come from the Wikisource gold text.
 - Set D: `bpe_more` 356/521 fixed, 130 wrong; `bpe_anu` 321/521, 105 wrong; `scratch_plain` 288/521, 97 wrong; `scratch_copy` 323/521, 111 wrong.
 - Prepared set F, a fresh Gemini test: 6 pages from 2 books used nowhere else, given to Gemini as page pictures, so any lost letter is Gemini's own doing (`data/gemini2/PROMPT.md`, `data_prep/fetch_gemini_pages.py`, `tools/gemini_letters.py`). It needs someone to paste the pages into Gemini.
 - Found that the old set B input (Tesseract) had no ఁ or ఱ at all, but Gemini's answers had 29 ఁ and 18 ఱ (the pages print 47 and 18), so Gemini put some old letters back by itself. Set B cannot show what Gemini drops, so it is now labelled as the old way.
+
+**Evening, 2026-12-26:**
+- Trained the plain from-scratch model twice more with new seeds (7 and 123), same data and settings. The seed 123 run was paused from 1:08 to 2:28 PM, so its clock time (171 minutes) includes the pause.
+- Results (`src/model/results_extra/scratch_seeds.md`), fixed − wrong on validation: seed 42 183, seed 7 199, seed 123 198. Set D: 288, 311 and 304 fixed out of 521, with 97, 90 and 91 wrong.
+- So seed alone moves validation by up to 16 and set D by up to 23 words fixed. The first run (seed 42) was the weakest of the three. The copy model's 176 on validation is inside this spread, so it is not clearly worse or better.
+- Gemini's answers for set F were saved (run on Buvan's Gemini login by an AI assistant driving the browser; see `data/gemini2/PROMPT.md`). The letter counter now matches letter by letter, so words split at line breaks still line up. Not scored with the models yet.

@@ -40,8 +40,21 @@ Type out all the Telugu text on this page exactly as it is printed. Keep the old
 
 | | |
 |---|---|
-| Gemini model name (as shown in the picker) | |
-| Where (app / AI Studio) | |
-| Date | |
-| Run by | |
-| Anything unusual (refusals, cut-off answers) | |
+| Gemini model name (as shown in the picker) | Helium ("Everyday help"), thinking level Low (the default). No version number is shown. |
+| Where (app / AI Studio) | Gemini app, gemini.google.com, in Chrome. Plus plan, not a free account. |
+| Date | 26 December 2026 |
+| Run by | Buvan's computer and Gemini login, run by an AI assistant driving the browser |
+| Anything unusual (refusals, cut-off answers) | See below |
+
+Notes from the run:
+
+- **Gemini named te.wikisource.org as a source** for 5 of the 12 answers: akka_p14 (both prompts), akka_p28 (both)
+  and akka_p68 (neutral). The gold text comes from the same site, so these answers may be partly copied rather than
+  read from the picture. The other 7 (akka_p68 keep, and all of Rangaraya Charitramu) showed no source, which does
+  not prove that none was used. Report the two groups separately.
+- The pictures were pasted as PNG, pixel for pixel the same as `scans/gemini2/*.jpg` (file hashes checked).
+- Each answer is saved as Gemini wrote it, with source labels and spaces at line ends left out. Checksums were
+  compared with the page.
+- ranga_p77 neutral: the first try hung with no answer, so it was run again in a new chat.
+- Not part of the test: `akka_p14_autotrial1.txt` and `akka_p14_autotrial2.txt` (neutral prompt, temporary chats).
+  There Gemini switched itself to "Auto", which hides the model name, so the page was run again with Helium.
