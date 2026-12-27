@@ -506,3 +506,24 @@ Totals come from the Wikisource gold text.
 - Results (`src/model/results_extra/scratch_seeds.md`), fixed − wrong on validation: seed 42 183, seed 7 199, seed 123 198. Set D: 288, 311 and 304 fixed out of 521, with 97, 90 and 91 wrong.
 - So seed alone moves validation by up to 16 and set D by up to 23 words fixed. The first run (seed 42) was the weakest of the three. The copy model's 176 on validation is inside this spread, so it is not clearly worse or better.
 - Gemini's answers for set F were saved (run on Buvan's Gemini login by an AI assistant driving the browser; see `data/gemini2/PROMPT.md`). The letter counter now matches letter by letter, so words split at line breaks still line up. Not scored with the models yet.
+
+## 2026-12-27 (Day 10)
+
+**Did:**
+- Scored set F: Gemini's reading of 6 page scans from 2 unused books, with a neutral prompt and with a prompt that asks it to keep the old spelling. The 5 answers where Gemini showed Wikisource as a source are counted apart (`src/model/results_extra/set_F.md`).
+- Ran 4 models (`bpe_more`, `bpe_anu`, `char_anu`, `scratch_plain_s7`) and the word lists on Gemini's answers.
+
+**Result:**
+- Gemini kept almost every old letter. Without a source shown: 41 of 44 kept with the neutral prompt (1 modernised, 2 in misread parts) and 54 of 56 with the keep prompt (1 modernised, 1 misread). With Wikisource shown: all 68 kept.
+- So, reading a scan directly, this Gemini model does not drop ఁ and ఱ. The earlier set B losses came from Tesseract, not from Gemini.
+- Running a restorer on Gemini's answers only hurts: there are 2 words to fix per prompt, and the models change 8 to 18 correct words. Best is `bpe_more` (1 fixed, 8 wrong with the keep prompt). Doing nothing has the lowest CER (4.0% and 4.4%).
+
+**Problems / risks:**
+- Only 6 pages and one Gemini model and mode. Two extra trials in Auto mode dropped 3 and 4 of 13 old words on one page, so the result may depend on the mode.
+- 5 of 12 answers may be partly copied from Wikisource.
+
+**My answer (in my words):** If Gemini already keeps the old letters, where is a restorer still useful?
+- (Not answered yet.)
+
+**Next:**
+- Write up the seed spread and set F for the paper.

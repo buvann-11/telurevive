@@ -20,6 +20,7 @@ sys.path[:0] = [os.path.join(ROOT, "src", "restore"), os.path.join(ROOT, "tools"
 from restore import Restorer, modernise, split_punct
 from run import evaluate, test_sets, train_lines
 from score import clean, edit_distance
+from gemini_letters import WIKISOURCE_SHOWN
 
 from restorer import ModelRestorer
 from train_restore import load_run
@@ -138,7 +139,10 @@ def main():
     tests = {**test_sets(), "D new books": new,
              "E new books, ఁ written as ం": [(n, modernise(ref.replace("ఁ", "ం")), ref, ok) for n, _, ref, ok in new]}
     for prompt in sorted({f.rsplit("_gemini_", 1)[1][:-4] for f in glob.glob(os.path.join(ROOT, "data/gemini2/*_gemini_*.txt"))}):
-        tests[f"F Gemini reads the scan ({prompt} prompt)"] = gemini_pages(prompt)
+        pages = gemini_pages(prompt)
+        tests[f"F Gemini reads the scan ({prompt} prompt)"] = pages
+        tests[f"F ({prompt}), no source shown"] = [p for p in pages if (p[0], prompt) not in WIKISOURCE_SHOWN]
+        tests[f"F ({prompt}), Wikisource shown as a source"] = [p for p in pages if (p[0], prompt) in WIKISOURCE_SHOWN]
     for book in sorted({p[0].split("_")[0] for p in new}):
         tests[f"D, only {book}"] = [p for p in new if p[0].startswith(book)]
     sets = {"Validation": val, **tests}
