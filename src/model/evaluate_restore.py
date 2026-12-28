@@ -187,6 +187,7 @@ def main():
             out.append(f"| {set_name} | {name} | {s['fixed']}/{s['need']} = {s['recall']:.0%} | {s['wrong']} | {s['cer']:.2%} |")
     text = "\n".join(out)
     print("\n" + text)
+    os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "results.md"), "w", encoding="utf-8") as f:
         f.write("Made by evaluate_restore.py. Set D is the fairest test: nothing was tuned on it.\n"
                 "In set C the CER compares with OCR output, not with checked text.\n\n" + text + "\n")

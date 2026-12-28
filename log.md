@@ -540,3 +540,30 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Check the 74 proposals on the scans, fix the reading, rescore, then update the README.
+
+## 2026-12-28 (Day 11)
+
+**Did:**
+- Checked again, on the scans, every change the models made on set G that the first scan reading called wrong (74 changes at 57 places, `data/cp20/model_proposals_to_check.txt`). Each place was cropped from the scan with its whole line. This check was done by an AI assistant, not by a person.
+- 2 were letters the first reading had missed, now added: and_p13 కాజాలదు → కాఁజాలదు (end of a line) and kri_p18 సుఖవిషాదపు → సుఖవిషాదపుఁ.
+- 3 were too unclear to call and are now left out of the score: and_p13 వ్రాయబడిన, and_p234 నాశాసనమునాటికి, kri_p18 నెవరెఱుంగుదురు.
+- The other 52 places the models got wrong. Most often they turned a correct ం into ఁ (వానింగూర్చి, బౌద్ధాలయములం, నాగళులం) or added ఁ inside a name or Sanskrit word (జెన్నపురి, జి.విరామమూర్తిపంతులుగారి, ఉరు in నురుకష్టసహనశక్తి).
+- Rescored the 9 saved models with the same biases as before (`src/model/results_extra/real_text.md`). No training, nothing tuned on these pages.
+- Brought the README in line with the brief and added a licence file (MIT for the code).
+
+**Result (154 words to fix, 1,070 words scored; fixed / wrong):**
+- Word list (more books): 44 / 9, CER 1.47% → 1.18%.
+- `bpe_more`: 115 (75%) / 23, CER 0.68%. `char_more`: 107 / 13, CER 0.66%.
+- The 3 full runs: 96, 101, 93 fixed (mean 97, 63%) with 20, 19, 17 wrong (mean 19), CER 0.79% on average.
+- So on real Wikisource text the model fixes more than twice as many words as the word list, with about 1 wrong change for every 5 fixes.
+- Andhrula Charitramu (113 to fix) is much easier than Krishivaludu (41 to fix, a poetry book): `bpe_more` 95 / 7 against 20 / 16.
+
+**Problems / risks:**
+- The reference was read off the scans by an AI, not a person, and the Andhrula Charitramu scan is blurred. 14 words are left out as unclear. The reader's check can still move these numbers.
+- Only 10 pages from 2 books, and only 154 words to fix, so the numbers are rough (no error ranges yet).
+
+**My answer (in my words):** Why does the model do so much worse on Krishivaludu than on Andhrula Charitramu?
+- (Not answered yet.)
+
+**Next:**
+- Make the check sheet for the reader when asked.
