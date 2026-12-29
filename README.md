@@ -76,7 +76,7 @@ All versions and test sets are in [src/model/results.md](src/model/results.md) a
 | `src/model/` | The transformer: preparing data, training, scoring |
 | `tools/` | Scoring and checking scripts |
 | `check_sheet/` | Printable sheet for checking 97 doubtful words against the scans |
-| `release/` | Draft dataset card and datasheet |
+| `release/` | Draft dataset card, datasheet and model card, and `build_release.py`, which builds the Hugging Face folders on this computer |
 | `log.md` | Lab notebook, one entry per day |
 
 ## Run it

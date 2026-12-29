@@ -12,3 +12,4 @@ scans/
 data/corpus_more/*.txt
 data/corpus_more_clean/*.txt
 src/model/data_anu/
+release/build/

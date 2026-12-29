@@ -567,3 +567,24 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Make the check sheet for the reader when asked.
+
+## 2026-12-29 (Day 12)
+
+**Did:**
+- Prepared the Hugging Face release on the Mac. Nothing was uploaded.
+- Rewrote the dataset card and datasheet from 13 Dec, which still described an OCR corrector and an old Gemini claim, and wrote a model card (`release/`).
+- Added `release/build_release.py`. It builds the dataset folder (4 files, 0.6 MB) and the model folder (`bpe_more`, 28 MB), then scores the model from those folders.
+
+**Result:**
+- The release folders give the same scores as before: real text 115 of 154 fixed, 23 wrong; letters removed by rule 356 of 521 fixed, 130 wrong.
+- Licences: the dataset and the model file are CC BY-SA 4.0 like the Wikisource text; the code stays MIT.
+
+**Problems / risks:**
+- Two books in set D and validation are modern editions: Basava Puranamu (2013) and Kasi Majili Kathalu part 9 (1983). So this is a test of old spelling, not only of old print.
+- The scan readings are still by an AI assistant only, and there are no error ranges.
+
+**My answer (in my words):** Why must the dataset be CC BY-SA 4.0 when the code can be MIT?
+- (Not answered yet.)
+
+**Next:**
+- Add error ranges to the scores.
