@@ -87,3 +87,18 @@ with `-` as their word number. Scoring puts the scan corrections (`corrections.t
 6 validated pages from 2 books used nowhere else (Rangaraya Charitramu; Akkanna Madannala Charitra).
 Gemini is given the page picture, not OCR text. How to run it and what to record: `gemini2/PROMPT.md`.
 Count the old letters Gemini kept with `python3 tools/gemini_letters.py`. Test only: never train or tune on these.
+
+**The Akkanna Madannala Charitra text is not in the repo since 2026-12-30.** Commons marks the book public domain, but its foreword is dated
+15 May 1962 and signed by the author, and says the book was written in 1949. The name is the same as a writer who died in 1929, so the mark
+is probably a mix-up and the book is probably still in copyright. The files (`akka_*.txt`) stay on the Mac. Without them, the two scripts
+score only the 3 Rangaraya Charitramu pages, so they will not give the full numbers in `results_extra/set_F.md`.
+
+## Later editions
+Years are from the Wikisource index pages (read 2026-12-30).
+- Check pages: Basava Puranamu is a 2013 edition and Kasi Majili Kathalu part 9 a 1983 edition. The pages used are by people who died in 1950 or
+  earlier (the poet and the editor of the first, the author of the second). None is from the 2013 publisher's foreword.
+- Training books: 10 of 32 are editions from 1952 to 1987 (`kasi4`, `kasi7`, `lakshmana`, `chandragupta`, `gopi2`, `aranya`, `yuddha`, `katha4`,
+  `vasu`, `rajasekhara`) and 2 have no year (`kasi1`, `kasi2`). The text of these 12 is not in the repo.
+- Not settled: `gandhi1` and `gandhi2` (translator died in 1967, says Wikisource) and the introductions by the editor of `bala`, `aranya`,
+  `yuddha` and `vasu` (died in 1982). Their text is not in the repo. For `nyayamulu`, `vruksha` and `tirumala`, whose text is in
+  `corpus`, we found no year of death for the author.

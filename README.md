@@ -61,7 +61,10 @@ All versions and test sets are in [src/model/results.md](src/model/results.md) a
 - `bpe_more` fails when ఁ is typed as ం (48 of 521 fixed). The 3 full runs handle that case (354–360 of 521).
 - The correct text comes from Telugu Wikisource. It has not yet been checked against the scans by a Telugu reader;
   the scan checks so far were made by an AI assistant, and 97 doubtful words are still open.
-- The test sets are small (40 main pages, 5 books), and there are no error ranges yet.
+- The test sets are small (40 main pages, 5 books), so other books can give different scores.
+  With other pages from the same books, `bpe_more` would fix about 68–82% on real text and the 3 full runs 57–68%
+  ([error ranges](src/model/results_extra/error_ranges.md)).
+- One test book of table 2 is a 2013 edition. Without it, the word list fixes 32%, the 3 full runs 72% and `bpe_more` 79%.
 - If you have the scan, reading it again with a good OCR tool or model works better than this restorer.
 
 ## Folders

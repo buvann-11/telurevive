@@ -13,3 +13,5 @@ data/corpus_more/*.txt
 data/corpus_more_clean/*.txt
 src/model/data_anu/
 release/build/
+# text of a book that is probably still in copyright: kept on the Mac only (see data/README.md)
+data/gemini2/akka_*.txt

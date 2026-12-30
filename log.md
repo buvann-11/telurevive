@@ -588,3 +588,27 @@ Totals come from the Wikisource gold text.
 
 **Next:**
 - Add error ranges to the scores.
+
+## 2026-12-30 (Day 13)
+
+**Did:**
+- Added error ranges to the two main tests (`src/model/error_ranges.py`): draw the pages again at random 10,000 times and look at the middle 95% of the scores.
+- Checked the rights on the later editions, and the edition years of all training books, on Wikisource.
+- Took the text of Akkanna Madannala Charitra (3 pages of set F) out of the repo. It stays on the Mac.
+- Put the ranges, the years and the rights notes into the dataset card, datasheet, model card and README.
+
+**Result:**
+- Real text, words fixed: word list 29% (22–35), 3 full runs 63% (57–68), `bpe_more` 75% (68–82). The models are clearly better than the word list.
+- Letters removed by rule: word list 26% (22–30), 3 full runs 58% (52–65), `bpe_more` 68% (63–75).
+- Without the 2013 book (Basava Puranamu): word list 61, 3 full runs 137, `bpe_more` 150 of 191 fixed (32%, 72%, 79%), with 21, 44 and 61 wrong.
+
+**Problems / risks:**
+- Akkanna Madannala Charitra is marked public domain, but its author signed the foreword in 1962. The text is still in the older commits on GitHub.
+- The two Gandhi books in the training text may be in copyright in India until the end of 2027. This matters before the model is shared.
+- The ranges do not cover other books, or mistakes in the scan readings.
+
+**My answer (in my words):** Why do we draw whole pages again, and not single words?
+- (Not answered yet.)
+
+**Next:**
+- Decide whether to train again without the two Gandhi books before sharing the model.

@@ -1,6 +1,6 @@
 # Datasheet: TeluRevive old Telugu letters
 
-Follows "Datasheets for Datasets" (Gebru et al., 2021). Draft of 29 Dec 2026, not released yet.
+Follows "Datasheets for Datasets" (Gebru et al., 2021). Draft of 30 Dec 2026, not released yet.
 
 ## 1. Why it was made
 To measure how well a program puts back ఁ (arasunna) and ఱ (bandi ra) in Telugu text that has lost them, and how many of
@@ -30,7 +30,7 @@ One row is one book page. There are 65 different pages from 8 books, in 3 parts:
 - `ocr_outputs`: 20 pages from 3 books: 3 pages picked first, then 17 at random (seed 42). One page of advertisements was replaced.
 - `real_text`: the 10 of those 20 pages where the Wikisource text has almost no ఁ.
 - `removed_letters`: random pages (seed 42) from 5 other books: 5 pages from కంకణము and 10 from each of the other 4.
-  For those 4, pages with fewer than 5 ఁ were skipped. A sixth book was dropped because its Wikisource text has no ఁ.
+  For those 4 books, pages with fewer than 5 ఁ were skipped. A sixth book was dropped because its Wikisource text has no ఁ.
 
 ## 4. How the text was prepared
 1. Wiki markup was removed. Footnotes were moved to the end of the page.
@@ -51,6 +51,9 @@ One row is one book page. There are 65 different pages from 8 books, in 3 parts:
 ## 6. Sharing
 - **Licence:** CC BY-SA 4.0, the licence of the Wikisource text. The scans are marked public domain on Wikimedia Commons and are not
   copied here.
+- **Later editions:** బసవపురాణము (2013) and కాశీమజిలీకథలు, part 9 (1983). In India copyright lasts for the author's life plus 60 years. The
+  pages from the first are by the old poet and by its editor (1888–1950); none is from the publisher's foreword. The author of the second
+  died in 1928, but its title page claims copyright and we could not compare it with an older printing. This is not legal advice.
 - **Not included:** any other text used in the project for private tests.
 
 ## 7. Upkeep
@@ -59,5 +62,4 @@ One row is one book page. There are 65 different pages from 8 books, in 3 parts:
 
 ## 8. To do before release
 - A Telugu reader checks the `real_text` readings against the scans.
-- Add error ranges to the scores.
 - Fix the version number and the final scores.

@@ -52,7 +52,8 @@ The 10 `real_text` pages are also in `ocr_outputs`. On those pages the `wikisour
 
 **Books** (year of the edition, from the Wikisource index page)
 - `real_text`: ఆంధ్రుల చరిత్రము, part 1 (1910) and కృషీవలుడు (1924). `ocr_outputs` adds గీతాంజలి (1913).
-- `removed_letters` test: మహాపురుషుల జీవితములు (no year given) and బసవపురాణము (an old poem in a 2013 edition).
+- `removed_letters` test: మహాపురుషుల జీవితములు (no year given) and బసవపురాణము (2013 edition). From the second, 4 pages are the old poem
+  and 6 are the introduction and word notes by its editor, వేటూరి ప్రభాకరశాస్త్రి (1888–1950).
 - `removed_letters` validation: కంకణము (1930), ఆత్మచరిత్రము (1933) and కాశీమజిలీకథలు, part 9 (1983 edition).
 
 **Fields:** `id`, `title`, `author`, `edition_year`, `page`, `page_url` (scan and text on Wikisource), `revision_url`
@@ -87,16 +88,28 @@ The scoring code is `src/restore/evaluate.py` in the [code repository](https://g
 | Transformer, average of 3 training runs | 301 (58%) | 93 | 1.21% |
 | Best single word-piece transformer (`bpe_more`) | 356 (68%) | 130 | 1.05% |
 
+Without బసవపురాణము (191 words to fix in మహాపురుషుల జీవితములు only): word list 61 (32%), average of 3 runs 137 (72%), `bpe_more` 150 (79%).
+
 CER = letters wrong ÷ letters on the page, so lower is better.
 
+**Error ranges for "fixed"** (95%, from drawing the pages again at random 10,000 times):
+
+| Method | `real_text` | `removed_letters` test |
+|---|---|---|
+| Word list | 22–35% | 22–30% |
+| Transformer, average of 3 training runs | 57–68% | 52–65% |
+| Best single word-piece transformer (`bpe_more`) | 68–82% | 63–75% |
+
+These ranges only show the effect of having few pages. They do not cover other books or mistakes in the reference.
+
 ## Limits
-- It is small, and there are no error ranges yet.
+- It is small: each test has only 2 books, so other books can give different scores.
 - `real_text`: the reference was read by an AI assistant, and the scan of ఆంధ్రుల చరిత్రము is blurred. The places where our own
   models disagreed with the first reading were checked a second time, which can favour our models a little.
 - `removed_letters`: the letters were removed by rule, so it is not the same as real loss. The reference is
   Wikisource text that has not been fully checked against the scans.
 - `removed_letters` test has been scored many times during the project, though no setting was chosen on it.
-- Two books are modern editions of older works, so this is a test of old spelling, not only of old printing.
+- Two books are later editions of older works (2013 and 1983), so this is a test of old spelling, not only of old printing.
 - Please do not train on these 8 books.
 
 ## Licence and credit
@@ -105,7 +118,9 @@ CER = letters wrong ÷ letters on the page, so lower is better.
   Each `page_url` leads to the page and its list of contributors.
 - What was changed: wiki markup was removed, footnotes were moved to the end of the page, old letters were removed
   (`removed_letters` input) or added from the scans (`real_text` reference).
-- Scans: marked public domain on Wikimedia Commons.
+- Scans: marked public domain on Wikimedia Commons. We also looked at the two later editions. The pages used are by authors who died in
+  1950 or earlier, and none is from the 2013 publisher's foreword. The 1983 title page claims copyright, but its author died in 1928.
+  This is our own reading, not legal advice.
 - OCR outputs: Tesseract (Apache-2.0), [Arjuna](https://huggingface.co/anandkaman/arjuna-ocr-te-en) (Apache-2.0),
   [harsha](https://huggingface.co/harsha-desaraju/telugu-ocr-model) (MIT).
 
